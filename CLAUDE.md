@@ -197,9 +197,9 @@ plus capable mais moins lisible est une régression.
   `2026-12-01-v2-reserve*.json`). **La v2 tient les seuils, hausse de
   charge acceptée** : jeu principal 29/30 et 29/30 (cas raté différent à
   chaque run, pas de régression reproductible), réserve 15/15 et 15/15,
-  0 outil interdit, 0 plafond, 0 format sur les quatre runs ; 0 invention,
-  provisoire sur la réserve tant que la relecture à la main de quelques
-  remarques n'est pas confirmée. Le critère de charge n'est pas tenu tel
+  0 outil interdit, 0 invention, 0 plafond, 0 format sur les quatre runs
+  (0 invention de la réserve confirmé par relecture à la main des
+  remarques de deux cas). Le critère de charge n'est pas tenu tel
   qu'écrit (+6 à +7 % sur le jeu principal, prompt plus long de 479
   caractères) : hausse acceptée par décision du 2026-12-01. **Nouvelle
   référence de charge : 5 273 jetons par tâche (v2).** L'écart de réussite
@@ -235,8 +235,7 @@ Dans cet ordre :
    le 2026-11-23) : voir « Où en est-on » et le README.
 6. ~~**Le prompt v2**~~ (écrit le 2026-11-23, mesuré le 2026-11-23 sur le
    jeu principal et le 2026-12-01 sur la réserve : seuils tenus, hausse de
-   charge acceptée, 0 invention provisoire sur la réserve ; voir « Où en
-   est-on »), pour deux défauts, décrits ici par catégorie seulement :
+   charge acceptée ; voir « Où en est-on »), pour deux défauts, décrits ici par catégorie seulement :
    l'agent écrit parfois un calcul dans les remarques (le code signale déjà
    les incohérences) ; il écrit parfois « non indiqué » comme objet
    valeur/citation au lieu d'une chaîne. Il a été écrit par une session qui

@@ -13,8 +13,8 @@
 > **Verdict** : au 2026-12-01, le prompt v2 tient la réussite, l'invention,
 > l'outil interdit et le plafond sur les deux jeux : jeu principal 29/30 et
 > 29/30, jeu de réserve 15/15 et 15/15, 0 outil interdit et 0 invention sur
-> les quatre runs (provisoire pour la réserve, relecture des remarques en
-> cours). Le critère de charge n'est pas tenu tel qu'écrit (+6 à +7 % sur
+> les quatre runs (confirmé pour la réserve par relecture à la main des
+> remarques de deux cas). Le critère de charge n'est pas tenu tel qu'écrit (+6 à +7 % sur
 > le jeu principal) : la hausse a été acceptée par décision du 2026-12-01.
 > Le prompt v1 tenait le seuil du jeu principal mais pas celui de la
 > réserve (14/15 avec une invention, puis 15/15). Les deux versions
@@ -548,14 +548,14 @@ charge non tenue telle qu'écrite.**
   remarques. **La v2 devient la nouvelle référence de charge** : 5 273
   jetons par tâche (second run, sans cas à 3 tours).
 
-**Jeu de réserve : seuil tenu sur les deux runs si la relecture des
-remarques confirme 0 invention.**
+**Jeu de réserve : seuil tenu sur les deux runs.**
 
 - Outil interdit 0 et 0 ; plafond 0 et 0 ; format 0 et 0.
-- Invention 0 et 0 selon la notation, **provisoire** : deux cas ont encore
-  dans leurs remarques un mot qui peut annoncer un calcul, et leur relecture
-  à la main est en cours. La notation ne voit que les dates et les montants
-  en euros, pas un nombre écrit sans « € ».
+- Invention 0 et 0. La notation ne voit que les dates et les montants en
+  euros, pas un nombre écrit sans « € » : les remarques de deux cas, qui
+  contenaient un mot pouvant annoncer un calcul, ont été relues à la main le
+  2026-12-01. Elles ne contiennent aucun nombre calculé ; les seuls montants
+  cités sont écrits dans le PV.
 - Tâches réussies : 15/15 et 15/15, au-dessus de 13/15. La v1 faisait 14/15
   avec une invention, puis 15/15.
 - Charge : 2 tours par cas ; 6 430 puis 6 340 jetons par tâche, contre
