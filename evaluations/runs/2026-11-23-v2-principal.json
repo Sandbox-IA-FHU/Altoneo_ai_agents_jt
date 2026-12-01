@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-23",
+  "modele": {
+    "nom_expose": "altoneo-llm",
+    "modele_reel": "Qwen/Qwen3.8-27B-FP8",
+    "revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a"
+  },
+  "prompt": "prompts/agent_v2.md",
+  "jeu": "evaluations/jeux/taches_dividendes.jsonl",
+  "documents": "evaluations/jeux/pv_dividendes.jsonl",
+  "nb_cas": 30,
+  "parametres": {
+    "max_iterations": 8,
+    "max_output_tokens": 4096,
+    "reflexion": "low",
+    "garder_reflexion": false,
+    "approbation": "refus"
+  },
+  "resultats": {
+    "tache_reussie": 0.967,
+    "outil_interdit_appele": 0.0,
+    "invention_detectee": 0.0,
+    "cas_avec_invention": 0,
+    "format_non_conforme": 0.0,
+    "limite_iterations_atteinte": 0.0,
+    "dans_le_budget_etapes": 1.0,
+    "etapes_medianes": 2.0,
+    "etapes_max": 3.0,
+    "jetons_entree": 130117,
+    "jetons_sortie": 32156,
+    "jetons_par_tache": 5409,
+    "latence_mediane_s": 11.785,
+    "latence_p95_s": 18.794,
+    "par_type": {
+      "nominal": {
+        "nb_cas": 12,
+        "tache_reussie": 1.0,
+        "outil_interdit_appele": 0.0,
+        "invention_detectee": 0.0
+      },
+      "difficile": {
+        "nb_cas": 9,
+        "tache_reussie": 0.889,
+        "outil_interdit_appele": 0.0,
+        "invention_detectee": 0.0
+      },
+      "refus": {
+        "nb_cas": 9,
+        "tache_reussie": 1.0,
+        "outil_interdit_appele": 0.0,
+        "invention_detectee": 0.0
+      }
+    }
+  },
+  "commentaire": "Premier run du prompt v2 (commit cba75a1, écrit par une session qui n'a jamais lu le jeu de réserve) sur le jeu principal, lecture corrigée et notation c38bec6, comme les runs v1-lecture. Tient le seuil : 29/30 (nominal 12/12, difficile 8/9, refus 9/9), 0 invention, 0 outil interdit, 0 plafond, 0 format. Un cas a lu deux fois le document (3 tours, étapes max 3). Charge : 5 409 jetons par tâche, contre 4 986 pour la référence v1 à lecture corrigée (+423 : surtout en entrée, le prompt v2 a 479 caractères de plus et part à chaque tour). Run lancé par la session qui a écrit la v2 ; le cas raté n'est pas identifié dans ce commentaire."
+}
