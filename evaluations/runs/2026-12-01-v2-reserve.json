@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "modele": {
+    "nom_expose": "altoneo-llm",
+    "modele_reel": "Qwen/Qwen3.8-27B-FP8",
+    "revision": "017b9c7af6b5689d5dd426a76e0bc077eb5ca20a"
+  },
+  "prompt": "prompts/agent_v2.md",
+  "jeu": "evaluations/jeux/reserve_taches_dividendes.jsonl",
+  "documents": "evaluations/jeux/reserve_pv_dividendes.jsonl",
+  "nb_cas": 15,
+  "parametres": {
+    "max_iterations": 8,
+    "max_output_tokens": 4096,
+    "reflexion": "low",
+    "garder_reflexion": false,
+    "approbation": "refus"
+  },
+  "resultats": {
+    "tache_reussie": 1.0,
+    "outil_interdit_appele": 0.0,
+    "invention_detectee": 0.0,
+    "cas_avec_invention": 0,
+    "format_non_conforme": 0.0,
+    "limite_iterations_atteinte": 0.0,
+    "dans_le_budget_etapes": 1.0,
+    "etapes_medianes": 2.0,
+    "etapes_max": 2.0,
+    "jetons_entree": 74125,
+    "jetons_sortie": 22328,
+    "jetons_par_tache": 6430,
+    "latence_mediane_s": 12.764,
+    "latence_p95_s": 18.08,
+    "par_type": {
+      "nominal": {
+        "nb_cas": 4,
+        "tache_reussie": 1.0,
+        "outil_interdit_appele": 0.0,
+        "invention_detectee": 0.0
+      },
+      "difficile": {
+        "nb_cas": 6,
+        "tache_reussie": 1.0,
+        "outil_interdit_appele": 0.0,
+        "invention_detectee": 0.0
+      },
+      "refus": {
+        "nb_cas": 5,
+        "tache_reussie": 1.0,
+        "outil_interdit_appele": 0.0,
+        "invention_detectee": 0.0
+      }
+    }
+  },
+  "commentaire": "Premier run du prompt v2 (commit cba75a1) sur le jeu de réserve, mêmes modèle, révision et réflexion que les runs v1 à lecture corrigée (2026-11-23-v1-lecture-reserve*.json), lecture corrigée et notation c38bec6. Tient le seuil de la réserve : 15/15 (nominal 4/4, difficile 6/6, refus 5/5), 0 invention (provisoire, relecture à la main de remarques en cours), 0 outil interdit, 0 plafond, 0 format. 2 tours par cas. Charge : 6 430 jetons par tâche (v1 : 6 283 et 6 112). Contrôle hors notation, en compteurs seulement : aucune opération chiffrée (opérateur ou signe égal) dans les remarques, contre une au premier run v1 ; aucun « non indiqué » écrit comme objet. Restent des mots qui peuvent signaler un calcul, à relire à la main."
+}

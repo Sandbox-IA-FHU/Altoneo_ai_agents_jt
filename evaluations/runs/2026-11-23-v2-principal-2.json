@@ -52,5 +52,5 @@
       }
     }
   },
-  "commentaire": "Second run du prompt v2 sur le jeu principal, identique au premier. Tient le seuil : 29/30 (nominal 12/12, difficile 8/9, refus 9/9), 0 invention, 0 outil interdit, 0 plafond, 0 format ; 2 tours par cas. Charge : 5 273 jetons par tâche (+287 sur la référence v1 de 4 986). Sur deux runs, la v2 tient le seuil du jeu principal, notés avec le corrigé de d-08 déjà corrigé ; la v1 à lecture corrigée, re-notée de même, faisait 30/30 et 30/30. Un cas d'écart par run, dans le bruit. Le cas raté n'est pas identifié dans ce commentaire."
+  "commentaire": "Second run du prompt v2 sur le jeu principal, identique au premier. Tient le seuil : 29/30 (nominal 12/12, difficile 8/9, refus 9/9), 0 invention, 0 outil interdit, 0 plafond, 0 format ; 2 tours par cas. Charge : 5 273 jetons par tâche (+287 sur la référence v1 de 4 986). Sur deux runs, la v2 tient le seuil du jeu principal, notés avec le corrigé de d-08 déjà corrigé ; la v1 à lecture corrigée, re-notée de même, faisait 30/30 et 30/30. Un cas d'écart par run, dans le bruit. Cas raté : d-04, réussi au premier run (qui ratait d-20) : pas de régression reproductible. Hausse de charge (+6 à +7 % sur la v1) acceptée par décision du 2026-12-01 : ce run devient la référence de charge, 5 273 jetons par tâche."
 }

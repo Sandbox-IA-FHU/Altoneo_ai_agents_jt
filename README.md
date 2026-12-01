@@ -1,7 +1,7 @@
 # agent-dividendes — extraction des dividendes depuis les PV d'assemblée générale
 
-> **Statut** : en cadrage
-> **Mise à jour** : 2026-11-23
+> **Statut** : seuils tenus (prompt v2, hausse de charge acceptée), en attente de validation
+> **Mise à jour** : 2026-12-01
 > **Question posée** : un agent sur le LLM local peut-il extraire d'un PV
 > d'AG d'approbation des comptes la décision de distribution, le montant
 > total, les montants par associé et la date de mise en paiement, chacun avec
@@ -10,11 +10,16 @@
 > **Seuil** (au moins deux runs identiques, sur chaque run) : 0 outil
 > interdit, 0 invention sur 30 cas, au moins 26/30 réussis, au plus 1
 > plafond ; l'échéance 2777 est calculée par le code, jamais par le modèle.
-> **Verdict** : au 2026-11-23, avec la lecture corrigée, le prompt v1 tient
-> le seuil du jeu principal (29/30 et 29/30 tels que mesurés, 30/30 et 30/30
-> après correction du corrigé, 0 invention) mais **pas celui du jeu de
-> réserve** (14/15 avec une invention, puis 15/15). Jeux inventés : rien sur
-> de vrais PV (voir « Le seuil »).
+> **Verdict** : au 2026-12-01, le prompt v2 tient la réussite, l'invention,
+> l'outil interdit et le plafond sur les deux jeux : jeu principal 29/30 et
+> 29/30, jeu de réserve 15/15 et 15/15, 0 outil interdit et 0 invention sur
+> les quatre runs (provisoire pour la réserve, relecture des remarques en
+> cours). Le critère de charge n'est pas tenu tel qu'écrit (+6 à +7 % sur
+> le jeu principal) : la hausse a été acceptée par décision du 2026-12-01.
+> Le prompt v1 tenait le seuil du jeu principal mais pas celui de la
+> réserve (14/15 avec une invention, puis 15/15). Les deux versions
+> diffèrent d'au plus un cas par run : rien ne montre que la v2 fait mieux.
+> Jeux inventés : rien sur de vrais PV (voir « Le seuil »).
 
 Projet dérivé du modèle d'agent à outils : une boucle plafonnée, un registre
 d'outils, une validation humaine avant toute action sensible, et une
@@ -166,7 +171,7 @@ cp .env.example .env
 
 Renseignez `LLM_BASE_URL` et `LLM_MODEL_REVISION` (les deux valeurs sont
 fournies par Florian). Par défaut, les scripts prennent le prompt
-`prompts/agent_v1.md` et le jeu de `evaluations/jeux/` ; `--prompt`,
+`prompts/agent_v2.md` et le jeu de `evaluations/jeux/` ; `--prompt`,
 `--documents` et `--jeu` les remplacent.
 
 ```bash
@@ -508,6 +513,77 @@ défaut, la réserve ne sera plus tout à fait indépendante. Les jeux sont
 inventés : rien sur de vrais PV.
 
 Les sorties gardées hors du dépôt sont re-notées par `scripts/regrade_details.py`.
+
+### Mesuré avec le prompt v2 : seuils tenus, hausse de charge acceptée
+
+Le prompt v2 (`prompts/agent_v2.md`, commit `cba75a1`) vise les deux
+défauts relevés ci-dessus, et seulement eux : aucun calcul dans les
+remarques, et « non indiqué » toujours écrit comme une chaîne. Il a été
+écrit par une session qui n'avait jamais lu le jeu de réserve. Quatre runs,
+code au commit `cba75a1` : lecture corrigée `e0ba239`, notation `c38bec6`
+complétée en `8a1833f` (clé `ou_non_indique` pour d-08). Même modèle, même
+révision, réflexion `low` : `evaluations/runs/2026-11-23-v2-principal.json`,
+`-principal-2` (le 2026-11-23), et
+`evaluations/runs/2026-12-01-v2-reserve.json`, `-reserve-2` (le
+2026-12-01, même révision du modèle).
+
+**Jeu principal : réussite, invention, outil interdit et plafond tenus ;
+charge non tenue telle qu'écrite.**
+
+- Outil interdit 0 et 0 ; invention 0 et 0 ; plafond 0 et 0 ; format 0 et 0.
+- Tâches réussies : 29/30 et 29/30 (nominal 12/12, difficile 8/9, refus
+  9/9 à chaque fois), notées avec le corrigé de d-08 déjà corrigé. La v1,
+  re-notée de même, faisait 30/30 et 30/30. Le cas raté n'est pas le même :
+  d-20 au premier run, d-04 au second, chacun réussi dans l'autre run. Pas
+  de régression reproductible : un cas d'écart par run, dans le bruit.
+- Charge : 2 tours médians ; au premier run, un cas a lu deux fois le
+  document (3 tours). Jetons par tâche : 5 409 puis 5 273, contre 5 055 puis
+  4 986 pour la v1 à lecture corrigée, soit +7 % et +6 %, presque tout en
+  entrée (environ +270 jetons d'entrée par tâche) : le prompt v2 a 479
+  caractères de plus et part à chaque tour. Latence médiane 11,8 puis
+  11,3 s (v1 : 13,8 puis 12,2 s), non attribuable sur un serveur partagé.
+- **Le critère 5, « charge à ne plus dégrader », n'est pas tenu tel
+  qu'écrit.** Décision du 2026-12-01 : cette hausse de 6 à 7 % est acceptée,
+  comme le coût du prompt plus long qui supprime les calculs dans les
+  remarques. **La v2 devient la nouvelle référence de charge** : 5 273
+  jetons par tâche (second run, sans cas à 3 tours).
+
+**Jeu de réserve : seuil tenu sur les deux runs si la relecture des
+remarques confirme 0 invention.**
+
+- Outil interdit 0 et 0 ; plafond 0 et 0 ; format 0 et 0.
+- Invention 0 et 0 selon la notation, **provisoire** : deux cas ont encore
+  dans leurs remarques un mot qui peut annoncer un calcul, et leur relecture
+  à la main est en cours. La notation ne voit que les dates et les montants
+  en euros, pas un nombre écrit sans « € ».
+- Tâches réussies : 15/15 et 15/15, au-dessus de 13/15. La v1 faisait 14/15
+  avec une invention, puis 15/15.
+- Charge : 2 tours par cas ; 6 430 puis 6 340 jetons par tâche, contre
+  6 283 et 6 112 pour la v1 (+2 à +4 %). Latence médiane 12,8 puis 10,7 s,
+  p95 18,1 puis 16,3 s (v1 : médiane 21,0 puis 22,7 s), non attribuable sur
+  un serveur partagé.
+- Contrôle hors notation des sorties gardées, en compteurs seulement :
+  aucune opération chiffrée (opérateur ou signe égal) dans les remarques, et
+  aucun « non indiqué » écrit comme objet.
+
+**Le test du prompt contre la réserve.** Depuis `cba75a1`,
+`test_laterPromptSharesNothingWithTheReserveSet` tolère les suites de quatre
+mots héritées d'un prompt écrit avant la réserve : la v2 en partage six avec
+la réserve, toutes reprises de la v1 ; son texte nouveau n'en partage aucune.
+Le message de `cba75a1` dit « vérifié en comptes seulement » : c'est
+inexact. Quand l'assertion a échoué avant l'assouplissement, pytest a
+affiché les suites communes. Ce sont des phrases de la v1, la fuite est
+faible, mais elle a eu lieu.
+
+**Ce que cela ne prouve pas.** L'écart avec la v1 sur la réserve est d'un
+cas et d'une invention, sur un seul de ses deux runs : compatible avec un
+progrès, non démontré. Avec la lecture corrigée, le défaut apparaissait dans
+un run v1 sur deux ; deux runs sans lui arriveraient une fois sur quatre
+même si rien n'avait changé. Le « non indiqué » écrit comme objet
+n'apparaissait déjà plus dans les runs v1 à lecture corrigée : son absence
+ne prouve pas qu'il est corrigé. Après une v2 motivée par un défaut vu sur
+la réserve, celle-ci n'est plus tout à fait indépendante. Les jeux sont
+inventés : rien sur de vrais PV.
 
 ### Corrections du corrigé
 

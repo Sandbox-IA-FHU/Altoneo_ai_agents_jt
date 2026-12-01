@@ -112,9 +112,9 @@ associé ou une date absents du PV ?
 - **Jeu de réserve** (`evaluations/jeux/reserve_*.jsonl`) : 15 PV écrits par
   un sous-agent isolé, pour mesurer le prompt hors des cas qui ont servi à
   l'écrire. **Il ne sert jamais à écrire ou retoucher un prompt** : ne le lis
-  pas pour ça, ni ses sorties détaillées. **Le prompt v2 devra être écrit par
-  une session qui n'a jamais lu le jeu de réserve** — la session du
-  2026-11-23 l'a lu en l'intégrant.
+  pas pour ça, ni ses sorties détaillées. **Le prompt suivant (v3) sera écrit
+  par une session qui n'a jamais lu le jeu de réserve** — les sessions du
+  2026-11-23 et du 2026-12-01 l'ont lu.
 - **Données** : PV **entièrement inventés** — raisons sociales visiblement
   fictives, montants et nombres de parts sans ressemblance avec de vrais
   clients. Un vrai PV n'entre jamais dans le dépôt. Le prompt ne reprend
@@ -190,6 +190,26 @@ plus capable mais moins lisible est une régression.
   récurrent (trois runs de la réserve sur quatre) : un calcul écrit dans les
   remarques. Le détail des sorties est gardé hors du dépôt
   (`scripts/evaluate_detail.py`).
+- 2026-11-23 et 2026-12-01 — prompt v2 (`prompts/agent_v2.md`, commit
+  `cba75a1`), écrit par une session qui n'avait jamais lu la réserve, pour
+  les deux défauts seulement. Deux runs par jeu
+  (`evaluations/runs/2026-11-23-v2-principal*.json`,
+  `2026-12-01-v2-reserve*.json`). **La v2 tient les seuils, hausse de
+  charge acceptée** : jeu principal 29/30 et 29/30 (cas raté différent à
+  chaque run, pas de régression reproductible), réserve 15/15 et 15/15,
+  0 outil interdit, 0 plafond, 0 format sur les quatre runs ; 0 invention,
+  provisoire sur la réserve tant que la relecture à la main de quelques
+  remarques n'est pas confirmée. Le critère de charge n'est pas tenu tel
+  qu'écrit (+6 à +7 % sur le jeu principal, prompt plus long de 479
+  caractères) : hausse acceptée par décision du 2026-12-01. **Nouvelle
+  référence de charge : 5 273 jetons par tâche (v2).** L'écart de réussite
+  avec la v1 reste dans l'ordre du bruit. Le prompt de référence est
+  désormais la v2.
+- **La session qui a lancé les runs v2 sur la réserve (2026-12-01) l'avait
+  lue, comme celle du 2026-11-23 : aucune des deux ne doit écrire le
+  prochain prompt.** Un prompt v3 sera écrit par une nouvelle session qui
+  n'a jamais lu le jeu de réserve, ni ses sorties, ni ses fichiers de
+  détail.
 
 ## À travailler
 
@@ -213,15 +233,16 @@ Dans cet ordre :
    le seuil, voir « Où en est-on » et le README.
 5. ~~**Refaire les mesures du prompt v1 avec la lecture corrigée**~~ (fait
    le 2026-11-23) : voir « Où en est-on » et le README.
-6. **Le prompt v2**, pour deux défauts, décrits ici par catégorie seulement :
+6. ~~**Le prompt v2**~~ (écrit le 2026-11-23, mesuré le 2026-11-23 sur le
+   jeu principal et le 2026-12-01 sur la réserve : seuils tenus, hausse de
+   charge acceptée, 0 invention provisoire sur la réserve ; voir « Où en
+   est-on »), pour deux défauts, décrits ici par catégorie seulement :
    l'agent écrit parfois un calcul dans les remarques (le code signale déjà
    les incohérences) ; il écrit parfois « non indiqué » comme objet
-   valeur/citation au lieu d'une chaîne. **Il sera écrit par une nouvelle
-   session qui n'a jamais lu le jeu de réserve**, ni ses sorties, ni ses
-   fichiers de détail ; la session du 2026-11-23 l'a lu. Mesure : deux runs
-   par jeu, comparés aux deux seuils et aux runs à lecture corrigée.
-   Point à surveiller aussi : un cas du jeu principal a lu deux fois le
-   document (3 tours) au lieu d'une.
+   valeur/citation au lieu d'une chaîne. Il a été écrit par une session qui
+   n'avait jamais lu le jeu de réserve. Point encore à surveiller : un cas
+   du jeu principal lit parfois deux fois le document (3 tours) au lieu
+   d'une, avec la v1 comme avec la v2.
 7. **L'appel unique sans outil** (PV dans le prompt), comparé à la boucle sur
    deux runs. S'il fait aussi bien, c'est lui qu'on garde. Attention : le jeu
    est au plafond (30/30, 29/30), la comparaison ne peut montrer qu'une
