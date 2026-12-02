@@ -1,7 +1,21 @@
 # agent-dividendes — extraction des dividendes depuis les PV d'assemblée générale
 
-> **Statut** : seuils tenus (prompt v2, hausse de charge acceptée), en attente de validation
-> **Mise à jour** : 2026-12-01
+## Index
+
+Les agents et skills de ce dépôt. Une ligne par projet, mise à jour à chaque
+changement de statut (voir « Conventions des skills » dans `CLAUDE.md`).
+
+| Nom | Type | Pôle | Demandé par | Statut | Dossier |
+|---|---|---|---|---|---|
+| agent-dividendes | agent | Droit des affaires | proposition de Julian (projet IA) | en pause | racine du dépôt (`src/agent/`) |
+
+---
+
+> **Statut** : en pause depuis le 2026-12-02 : le pôle Droit des affaires
+> (retour de Séverine) indique que Poly produit déjà le tableau des dividendes
+> et que le pôle ne traite que ses propres PV. Au moment de la pause : seuils
+> tenus (prompt v2, hausse de charge acceptée).
+> **Mise à jour** : 2026-12-02
 > **Question posée** : un agent sur le LLM local peut-il extraire d'un PV
 > d'AG d'approbation des comptes la décision de distribution, le montant
 > total, les montants par associé et la date de mise en paiement, chacun avec
@@ -722,6 +736,8 @@ Dockerfile            image Python 3.13 + uv, utilisateur non root
 compose.yaml          le service de l'agent, aux conventions de production
 .github/CODEOWNERS    relecteur obligatoire des PR vers main
 .claude/              commandes et sous-agents Claude Code de ce dépôt
+skills/               un dossier par skill ; _modele/ est le modèle à copier
+docs/demandes/        fiches de demande métier ; _modele.md est le modèle
 CONVENTIONS-PYTHON.md règles d'écriture du Python — à lire avant le 1er commit
 ```
 
@@ -736,6 +752,7 @@ CONVENTIONS-PYTHON.md règles d'écriture du Python — à lire avant le 1er com
 | `/outil` | Ajoute un outil au registre, avec la question de sa sensibilité |
 | `/evaluer` | Lance l'évaluation, écrit le fichier de run, compare au précédent |
 | `/avant-pr` | Passe la checklist de revue sur votre propre diff |
+| `/nouveau-skill` | Crée la branche, le dossier et la fiche d'un skill, et sa ligne dans l'index |
 
 Et deux sous-agents : `relecteur-resultats` et `verificateur-donnees`.
 

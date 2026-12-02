@@ -210,6 +210,9 @@ plus capable mais moins lisible est une régression.
   prochain prompt.** Un prompt v3 sera écrit par une nouvelle session qui
   n'a jamais lu le jeu de réserve, ni ses sorties, ni ses fichiers de
   détail.
+- 2026-12-02 — **projet en pause** : le pôle Droit des affaires (retour de
+  Séverine) indique que Poly produit déjà le tableau des dividendes et que
+  le pôle ne traite que ses propres PV.
 
 ## À travailler
 
@@ -575,6 +578,39 @@ précisément pour n'afficher que des noms d'outils et des compteurs. Tests :
 `test_traceSummaryLeaksNoContent`, et pour la réflexion du modèle
 `test_reasoningNeverReachesHistoryOrTrace`.
 
+## Conventions des skills
+
+Le dépôt accueille aussi des skills Claude, un par dossier sous `skills/`,
+tous bâtis sur `skills/_modele/` (`/nouveau-skill` fait la copie). Ce qui
+précède sur l'agent dividendes ne s'applique pas tel quel à un skill ; ce qui
+suit, si.
+
+Skills destinés à Claude Team ; mode de déploiement à confirmer avec Florian.
+
+- **Nom** : en français, kebab-case, **sans accents** (minuscules, chiffres,
+  tirets : c'est la contrainte du champ `name` de `SKILL.md`). Le dossier, le
+  `name` et la branche portent le même nom.
+- **Branche** : `skill/<nom>`, créée depuis `origin/staging`, et intégrée
+  dans `staging` comme une branche personnelle (rebase, puis PR vers
+  `staging`).
+- **Commits** : préfixe `[<nom>]`, puis la règle habituelle (français,
+  impératif). C'est la seule exception à « sans préfixe », et elle ne vaut
+  que pour les commits d'un skill.
+- **Fiche** (`skills/<nom>/README.md`) : statut parmi idée, cadrage, en
+  cours, test, validé, déployé, en pause, abandonné ; chaque décision et chaque
+  changement de statut y est daté dans le journal.
+- **Index** : la ligne du skill dans l'index du `README.md` racine est mise à
+  jour dans le même commit que tout changement de statut.
+- **Tests** : `skills/*/tests` est dans les `testpaths` de `pytest`. Pas de
+  `__init__.py` dans ces dossiers, et des fichiers nommés
+  `test_<nom-sans-tirets>_*.py` : deux fichiers de test de même nom dans deux
+  skills font échouer la collecte.
+- **Données** : inventées uniquement, dans `exemples/` comme dans `tests/`.
+  Aucune donnée réelle, aucun nom de client ; « Demandé par » se limite au
+  prénom et au pôle, ou au rôle.
+- Une demande métier s'écrit d'abord dans `docs/demandes/` (modèle :
+  `docs/demandes/_modele.md`), puis se cadre (`/cadrer`) avant tout code.
+
 ## Commandes et sous-agents
 
 | | |
@@ -584,5 +620,6 @@ précisément pour n'afficher que des noms d'outils et des compteurs. Tests :
 | `/outil` | Ajouter un outil, avec la question de sa sensibilité |
 | `/evaluer` | Lancer l'évaluation et écrire le fichier de run |
 | `/avant-pr` | Passer la checklist de revue sur son propre diff |
+| `/nouveau-skill` | Créer la branche, le dossier, la fiche et la ligne d'index d'un skill |
 | `relecteur-resultats` | La conclusion est-elle soutenue par ses chiffres ? |
 | `verificateur-donnees` | Le diff contient-il donnée, clé ou nom de client ? |

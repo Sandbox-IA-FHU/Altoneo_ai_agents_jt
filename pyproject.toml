@@ -43,4 +43,4 @@ ignore = [
 "scripts/*" = ["T20"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "skills/*/tests"]
