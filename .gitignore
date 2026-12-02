@@ -37,3 +37,8 @@ detail-*.txt
 
 # Réglages Claude Code propres à un poste (règles de lecture locales).
 .claude/settings.local.json
+
+# Vrais PV et sorties de l'agent sur ces PV : toujours hors du dépôt, même par
+# erreur de chemin (scripts/convert_real_pdfs.py).
+essais-documents/
+sorties-reelles/
