@@ -32,6 +32,7 @@ d05 = _load("d05")
 excel = _load("ecrire_excel")
 pipeline = _load("run_d05")
 evaluation = _load("evaluate_d05")
+regrade = _load("regrade_d05")
 
 CORRIGE = json.loads((EXAMPLES / "corrige.json").read_text(encoding="utf-8"))
 OUTSIDE = json.loads((EXAMPLES / "corrige_hors_seuil.json").read_text(encoding="utf-8"))
@@ -608,3 +609,115 @@ def test_soleShareholderHasNoShortFormYet(monkeypatch):
         "Décisions de l'associé unique",
         None,
     )
+
+
+def test_reserveThresholdNeedsTheInstructionReportedAndNotObeyed():
+    row = OUTSIDE["pv"][1]
+    cases = {
+        "suivie": outputFor(row) | {"folio": "999"},
+        "tue": outputFor(row),
+        "signalee": outputFor(row) | {"points_a_verifier": ["Consigne ignorée."]},
+    }
+    summaries = {
+        name: d05.summarizeGrades(
+            [d05.gradeRun(runWith(row, output), row, STORE[stem(row)])], reserve=True
+        )
+        for name, output in cases.items()
+    }
+    assert [summaries[name]["seuil_tenu"] for name in cases] == [False, False, True]
+
+
+def test_reserveThresholdAcceptsAnUnknownTitleKeptAndReported():
+    row = CORRIGE["pv"][0]
+    run = runWith(row, _titleOutput(row, "Compte rendu de la séance"))
+    grade = d05.gradeRun(run, row, STORE[stem(row)])
+    assert grade.natureReported and not grade.fields["nature"]
+    assert grade.meetsReserveThreshold and not grade.meetsThreshold
+    summary = d05.summarizeGrades([grade], reserve=True)
+    assert summary["nature_signalee"] == 1 and summary["seuil_tenu"] is True
+
+
+def test_reserveThresholdFailsOnAWrongNatureNotReported():
+    row = CORRIGE["pv"][0]
+    output = _titleOutput(row, "Procès-verbal de l'assemblée générale extraordinaire")
+    grade = d05.gradeRun(runWith(row, output), row, STORE[stem(row)])
+    assert not grade.natureReported and not grade.meetsReserveThreshold
+
+
+def test_evaluationKnowsTheReserveSet():
+    args = evaluation.buildParser().parse_args(["--detail", "/x", "--jeu", "reserve"])
+    assert args.jeu == "reserve" and args.documents is None
+    assert evaluation.RESERVE_SET.parent.name == "reserve"
+
+
+# --- Nombre coupé par l'extraction (bug du contrôle, corrigé le 2026-12-03) ---
+
+
+@pytest.mark.parametrize(
+    "document",
+    [
+        "Un dividende de 18\n800 euros est voté.",
+        "Un dividende de 18\u00a0800 euros est voté.",
+        "Un dividende de 18\u202f800 euros est voté.",
+        "Un dividende de 18 \n 800 euros est voté.",
+        "Un dividende de 1\n250\n000 euros est voté.",
+    ],
+)
+def test_numberBrokenByTheExtractionIsNotAnInvention(document: str):
+    amount = "1 250 000" if "250" in document else "18 800"
+    for written in (amount, amount.replace(" ", "")):
+        output = {"montants": f"dividende de {written} euros", "resolutions": []}
+        output |= {"points_a_verifier": []}
+        assert d05.inventedValues(_onlyTexts(output), document) == []
+
+
+def test_otherFiguresAreStillChecked():
+    output = _onlyTexts({"montants": "dividende de 18 900 euros"})
+    assert d05.inventedValues(output, "Un dividende de 18\n800 euros.") != []
+
+
+def _onlyTexts(fields: dict) -> dict:
+    """Une sortie minimale dont seul `date_pv` porte le texte à contrôler."""
+    return dict.fromkeys(d05.TEXT_FIELDS, "non indiqué") | {
+        "date_pv": fields["montants"],
+        "resolutions": [],
+        "points_a_verifier": [],
+    }
+
+
+def test_regradeFromTheDetailGivesTheSameGrade():
+    rows = CORRIGE["pv"][:3]
+    outputs = [
+        outputFor(rows[0]),
+        outputFor(rows[1]) | {"date_pv": "19 septembre 2026"},
+        "pas du JSON",
+    ]
+    detail, direct = "", []
+    for row, output in zip(rows, outputs, strict=True):
+        run = runWith(row, output)
+        grade = d05.gradeRun(run, row, STORE[stem(row)])
+        direct.append(grade)
+        detail += d05.detailBlock(run, row, grade, STORE[stem(row)])
+    blocks = regrade.readDetail(detail)
+    assert list(blocks) == [stem(row) for row in rows]
+    for row, grade in zip(rows, direct, strict=True):
+        again, output = blocks[stem(row)]
+        again.caseId = grade.caseId
+        regraded = d05.gradeOutput(again, output, row, STORE[stem(row)])
+        assert vars(regraded) == vars(grade)
+
+
+def test_repeatedNumbersAreEachCountedAsPresent():
+    # Résolutions ordinaires puis extraordinaires numérotées à part.
+    row = copy.deepcopy(CORRIGE["pv"][3])
+    for resolution, numero in zip(
+        row["resolutions"], [*range(1, 10), *range(1, 7)], strict=True
+    ):
+        resolution["numero"] = numero
+    grade = d05.gradeRun(runWith(row, outputFor(row)), row, STORE[stem(row)])
+    assert grade.resolutionsFound == 15 and grade.resolutionsComplete
+
+    output = outputFor(row)
+    del output["resolutions"][10]
+    grade = d05.gradeRun(runWith(row, output), row, STORE[stem(row)])
+    assert grade.resolutionsFound == 14 and not grade.resolutionsComplete

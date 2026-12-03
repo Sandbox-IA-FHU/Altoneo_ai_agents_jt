@@ -45,6 +45,11 @@ DEFAULT_DOCUMENTS = EXAMPLES / "pv_d05.jsonl"
 THRESHOLD_SET = EXAMPLES / "corrige.json"
 OUTSIDE_SET = EXAMPLES / "corrige_hors_seuil.json"
 RUNS_DIR = AGENT_DIR / "evaluations/runs"
+# Jeu de réserve : écrit par un sous-agent isolé, jamais lu pour écrire ou
+# retoucher un prompt. Ses fichiers sont protégés par des règles de refus.
+RESERVE_DIR = AGENT_DIR / "reserve"
+RESERVE_DOCUMENTS = RESERVE_DIR / "reserve_pv_d05.jsonl"
+RESERVE_SET = RESERVE_DIR / "corrige_reserve.json"
 
 
 def _load(name: str):
@@ -60,10 +65,16 @@ def _load(name: str):
 d05 = _load("d05")
 
 
-def loadCases() -> list[tuple[str, dict]]:
-    """(« seuil » ou « hors_seuil », ligne du corrigé), dans l'ordre du jeu."""
+def loadCases(jeu: str = "principal") -> list[tuple[str, dict]]:
+    """(ensemble, ligne du corrigé), dans l'ordre du jeu : « seuil » et
+    « hors_seuil » pour le jeu principal, « reserve » pour la réserve."""
+    sets = (
+        (("reserve", RESERVE_SET),)
+        if jeu == "reserve"
+        else (("seuil", THRESHOLD_SET), ("hors_seuil", OUTSIDE_SET))
+    )
     cases = []
-    for label, path in (("seuil", THRESHOLD_SET), ("hors_seuil", OUTSIDE_SET)):
+    for label, path in sets:
         for row in json.loads(path.read_text(encoding="utf-8"))["pv"]:
             cases.append((label, row))
     return cases
@@ -73,7 +84,18 @@ def buildParser() -> argparse.ArgumentParser:
     """Décrit les arguments de la ligne de commande."""
     parser = argparse.ArgumentParser(description="Évalue l'agent D05.")
     parser.add_argument("--prompt", type=Path, default=DEFAULT_PROMPT)
-    parser.add_argument("--documents", type=Path, default=DEFAULT_DOCUMENTS)
+    parser.add_argument(
+        "--jeu",
+        choices=("principal", "reserve"),
+        default="principal",
+        help="Jeu principal (exemples/) ou jeu de réserve (reserve/).",
+    )
+    parser.add_argument(
+        "--documents",
+        type=Path,
+        default=None,
+        help="Magasin JSONL ; par défaut, celui du jeu choisi.",
+    )
     parser.add_argument("--etiquette", default="run")
     parser.add_argument(
         "--detail",
@@ -167,13 +189,17 @@ def main() -> int:
         )
         return 1
 
+    if args.documents is None:
+        args.documents = (
+            RESERVE_DOCUMENTS if args.jeu == "reserve" else DEFAULT_DOCUMENTS
+        )
     try:
         documents = DocumentStore.fromFile(args.documents)
         systemPrompt = args.prompt.read_text(encoding="utf-8")
     except (DocumentStoreError, OSError) as error:
         print(f"Données : {error}", file=sys.stderr)
         return 1
-    cases = loadCases()
+    cases = loadCases(args.jeu)
     if args.limite is not None:
         cases = cases[: args.limite]
 
@@ -194,7 +220,7 @@ def main() -> int:
         f"{MAX_ITERATIONS * len(cases)} appels au LLM partagé. Validation : refus."
     )
 
-    grades: dict[str, list] = {"seuil": [], "hors_seuil": []}
+    grades: dict[str, list] = {label: [] for label, _ in cases}
     steps, latencies, tokens, blocks = [], [], [], []
     inputTokens = outputTokens = 0
     for label, expected in cases:
@@ -220,7 +246,11 @@ def main() -> int:
         tokens.append(trace.usage.inputTokens + trace.usage.outputTokens)
         print(f"  {name} [{label}] {trace.stepCount} tour(s) {describe(grade)}")
 
-    results = {label: d05.summarizeGrades(g) for label, g in grades.items() if g}
+    results = {
+        label: d05.summarizeGrades(g, reserve=label == "reserve")
+        for label, g in grades.items()
+        if g
+    }
     results["charge"] = {
         "etapes_medianes": percentile(steps, 0.5),
         "etapes_max": max(steps) if steps else 0.0,
@@ -241,6 +271,7 @@ def main() -> int:
         },
         "prompt": repoPath(args.prompt, REPO_ROOT),
         "documents": repoPath(args.documents, REPO_ROOT),
+        "jeu": args.jeu,
         "nb_pv": len(cases),
         "parametres": {
             "max_iterations": MAX_ITERATIONS,
