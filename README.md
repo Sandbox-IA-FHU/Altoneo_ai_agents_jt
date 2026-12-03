@@ -10,7 +10,7 @@ changement de statut (voir « Conventions des skills » dans `CLAUDE.md`).
 | agent-dividendes | agent | Droit des affaires | — | proposition de Julian (projet IA) | en pause | racine du dépôt (`src/agent/`) |
 | d05-pv | agent | Audit | D05, onglet A3 | référent audit, à préciser | en cours | `agents/audit/d05-pv/` |
 
-d05-pv, 2026-12-03 — v1 : seuil tenu sur 1 run sur 2 (écart : nature du PV 1 au run 2, non diagnostiqué faute de détail). Détail dans sa fiche.
+d05-pv, 2026-12-03 — v3 : seuil tenu sur 2 runs sur 2 (6 PV inventés ; jeu de réserve à l'aveugle à faire). Détail dans sa fiche.
 
 ---
 
