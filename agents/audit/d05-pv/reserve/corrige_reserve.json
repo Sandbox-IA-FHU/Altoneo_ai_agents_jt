@@ -1,0 +1,634 @@
+{
+  "pv": [
+    {
+      "fichier": "r-01",
+      "date_pv": "17 juin 2027",
+      "nature": "Décisions de l'associée unique",
+      "folio": "7",
+      "presents": "non indiqué",
+      "representes": "non indiqué",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 décembre 2026",
+          "decision": "Comptes approuvés",
+          "montants": "bénéfice net comptable de 48 312 euros",
+          "vote": "adoptée par l'associée unique"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "Dividende distribué, solde au report à nouveau ; mise en paiement le 15 juillet 2027",
+          "montants": "bénéfice 48 312 euros ; dividende 20 400 euros, soit 17 euros par action ; report à nouveau 27 912 euros",
+          "vote": "adoptée par l'associée unique"
+        },
+        {
+          "numero": 3,
+          "objet": "Quitus à la présidente",
+          "decision": "Quitus donné à Mme Ondine Pirouettard",
+          "montants": "non indiqué",
+          "vote": "adoptée par l'associée unique"
+        },
+        {
+          "numero": 4,
+          "objet": "Rémunération de la présidente",
+          "decision": "Rémunération fixée à compter du mois d'août 2027",
+          "montants": "2 150 euros bruts par mois",
+          "vote": "adoptée par l'associée unique"
+        },
+        {
+          "numero": 5,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée par l'associée unique"
+        }
+      ]
+    },
+    {
+      "fichier": "r-02",
+      "date_pv": "22 mai 2027",
+      "nature": "Assemblée générale des associés",
+      "folio": "31",
+      "presents": "3",
+      "representes": "2",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 décembre 2026",
+          "decision": "Comptes approuvés",
+          "montants": "perte de 6 215 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "Perte imputée sur le report à nouveau ; aucun dividende",
+          "montants": "perte de 6 215 euros ; report à nouveau ramené de 18 900 euros à 12 685 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Quitus à la présidente",
+          "decision": "Quitus donné",
+          "montants": "non indiqué",
+          "vote": "adoptée par 4 100 voix pour et 400 voix contre"
+        },
+        {
+          "numero": 4,
+          "objet": "Nomination d'un directeur général",
+          "decision": "Nomination de M. Léopold Vermicelle-Rose refusée",
+          "montants": "non indiqué",
+          "vote": "rejetée par 2 700 voix contre et 1 800 voix pour"
+        },
+        {
+          "numero": 5,
+          "objet": "Rémunération de la présidente",
+          "decision": "Rémunération fixée à compter du mois de juin 2027",
+          "montants": "1 900 euros nets par mois",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 6,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "r-03",
+      "date_pv": "9 avril 2027",
+      "nature": "Assemblée générale ordinaire annuelle",
+      "folio": "non indiqué",
+      "presents": "2",
+      "representes": "1",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 décembre 2026",
+          "decision": "Comptes approuvés",
+          "montants": "bénéfice de 31 740 euros",
+          "vote": "adoptée à l'unanimité des associés présents et représentés"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "Réserve légale, dividendes et report à nouveau ; versement au plus tard le 31 août 2027",
+          "montants": "bénéfice 31 740 euros ; réserve légale 400 euros ; dividendes 24 000 euros, soit 30 euros par part sociale ; report à nouveau 7 340 euros",
+          "vote": "adoptée par 560 parts pour et 240 parts contre"
+        },
+        {
+          "numero": 3,
+          "objet": "Conventions réglementées",
+          "decision": "Convention de compte courant avec M. Gaspard Tirelire-Douce approuvée",
+          "montants": "non indiqué",
+          "vote": "adoptée, l'associé intéressé n'ayant pas pris part au vote"
+        },
+        {
+          "numero": 4,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "r-04",
+      "date_pv": "30 juin 2027",
+      "nature": "Assemblée générale mixte",
+      "folio": "112",
+      "presents": "14",
+      "representes": "9",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 décembre 2026",
+          "decision": "Comptes approuvés",
+          "montants": "bénéfice de 212 480 euros",
+          "vote": "adoptée à l'unanimité (11 820 voix pour)"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "Dividende, réserve facultative et report à nouveau ; mise en paiement le 29 juillet 2027",
+          "montants": "bénéfice 212 480 euros ; dividende 105 000 euros, soit 7 euros par action ; réserve facultative 100 000 euros ; report à nouveau 7 480 euros",
+          "vote": "adoptée par 11 500 voix pour et 320 voix contre"
+        },
+        {
+          "numero": 3,
+          "objet": "Conventions réglementées",
+          "decision": "Conventions approuvées",
+          "montants": "non indiqué",
+          "vote": "adoptée par 10 950 voix pour, les actionnaires intéressés ne votant pas"
+        },
+        {
+          "numero": 4,
+          "objet": "Renouvellement d'un administrateur",
+          "decision": "Mandat de Mme Octavie Pruneaulin renouvelé pour six années",
+          "montants": "non indiqué",
+          "vote": "adoptée par 11 200 voix pour et 620 voix contre"
+        },
+        {
+          "numero": 5,
+          "objet": "Rémunération des administrateurs",
+          "decision": "Somme annuelle fixée",
+          "montants": "9 000 euros par an",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 1,
+          "objet": "Augmentation du capital par incorporation de réserves",
+          "decision": "Capital augmenté par incorporation de la réserve facultative",
+          "montants": "augmentation de 30 000 euros ; capital porté de 150 000 euros à 180 000 euros ; nominal porté de 10 euros à 12 euros",
+          "vote": "adoptée à l'unanimité (11 820 voix pour)"
+        },
+        {
+          "numero": 2,
+          "objet": "Modification de l'article 6 des statuts",
+          "decision": "Article des statuts modifié",
+          "montants": "capital de 180 000 euros divisé en 15 000 actions de 12 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "r-05",
+      "date_pv": "12 octobre 2027",
+      "nature": "Séance du conseil d'administration",
+      "folio": "204",
+      "presents": "4",
+      "representes": "non indiqué",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Procès-verbal de la séance précédente",
+          "decision": "Procès-verbal de la séance du 14 juin 2027 approuvé",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité des administrateurs présents"
+        },
+        {
+          "numero": 2,
+          "objet": "Situation intermédiaire au 30 juin 2027",
+          "decision": "Prise d'acte, sans décision",
+          "montants": "chiffre d'affaires semestriel 412 600 euros ; résultat semestriel 18 750 euros",
+          "vote": "sans vote (simple information)"
+        },
+        {
+          "numero": 3,
+          "objet": "Projet de cession du fonds de commerce de Pontcalin",
+          "decision": "Cession refusée ; négociations à poursuivre",
+          "montants": "prix proposé de 180 000 euros",
+          "vote": "rejetée par 3 voix contre 1"
+        },
+        {
+          "numero": 4,
+          "objet": "Caution au profit de la filiale Les Pelotes Soucieuses",
+          "decision": "Caution autorisée pour une durée d'un an",
+          "montants": "25 000 euros au plus",
+          "vote": "adoptée à l'unanimité des administrateurs présents"
+        },
+        {
+          "numero": 5,
+          "objet": "Prime exceptionnelle du directeur général",
+          "decision": "Prime attribuée à M. Prosper Navetteau",
+          "montants": "6 000 euros bruts",
+          "vote": "adoptée par 2 voix pour et 1 voix contre, l'intéressé ne votant pas"
+        }
+      ]
+    },
+    {
+      "fichier": "r-06",
+      "date_pv": "25 juin 2027",
+      "nature": "Assemblée générale ordinaire",
+      "folio": "58",
+      "presents": "9",
+      "representes": "4",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 décembre 2026",
+          "decision": "Comptes approuvés",
+          "montants": "bénéfice net de 163 920 euros",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 2,
+          "objet": "Dépenses non déductibles",
+          "decision": "Montant approuvé",
+          "montants": "4 380 euros de dépenses non déductibles ; impôt correspondant 1 095 euros",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 3,
+          "objet": "Affectation du résultat",
+          "decision": "Réserve légale, dividende et report à nouveau ; dividende mis en paiement le 30 septembre 2027",
+          "montants": "bénéfice 163 920 euros ; réserve légale 2 400 euros ; dividende 96 000 euros, soit 4 euros par action ; report à nouveau 65 520 euros",
+          "vote": "adoptée par 20 100 voix pour et 1 500 voix contre"
+        },
+        {
+          "numero": 4,
+          "objet": "Conventions réglementées",
+          "decision": "Bail commercial avec la société civile immobilière Les Murs Distraits approuvé",
+          "montants": "loyer annuel de 38 400 euros hors taxes",
+          "vote": "adoptée par 18 800 voix pour, l'associé intéressé ne prenant pas part au vote"
+        },
+        {
+          "numero": 5,
+          "objet": "Quitus au président",
+          "decision": "Quitus donné",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 6,
+          "objet": "Renouvellement du mandat du président",
+          "decision": "Mandat de M. Hippolyte Cassoulade renouvelé pour trois exercices",
+          "montants": "non indiqué",
+          "vote": "adoptée par 19 300 voix pour et 2 300 voix contre"
+        },
+        {
+          "numero": 7,
+          "objet": "Rémunération du président",
+          "decision": "Rémunération fixée à compter du mois de juillet 2027",
+          "montants": "4 600 euros bruts par mois",
+          "vote": "adoptée par 17 400 voix pour et 4 200 voix contre"
+        },
+        {
+          "numero": 8,
+          "objet": "Nomination d'une directrice générale déléguée",
+          "decision": "Mme Capucine Tournevent nommée pour trois exercices",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 9,
+          "objet": "Rémunération de la directrice générale déléguée",
+          "decision": "Rémunération proposée non adoptée",
+          "montants": "3 100 euros bruts par mois (proposés)",
+          "vote": "rejetée par 11 800 voix contre et 9 800 voix pour"
+        },
+        {
+          "numero": 10,
+          "objet": "Commissaire aux comptes titulaire",
+          "decision": "Mandat renouvelé pour six exercices",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 11,
+          "objet": "Commissaire aux comptes suppléant",
+          "decision": "Mandat non renouvelé, pas de remplacement",
+          "montants": "non indiqué",
+          "vote": "adoptée par 21 100 voix pour et 500 voix contre"
+        },
+        {
+          "numero": 12,
+          "objet": "Comité stratégique",
+          "decision": "M. Firmin Gribouillard nommé membre pour deux ans",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 13,
+          "objet": "Programme d'investissement",
+          "decision": "Programme autorisé",
+          "montants": "350 000 euros hors taxes au plus",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 14,
+          "objet": "Emprunt",
+          "decision": "Emprunt autorisé sur sept ans",
+          "montants": "200 000 euros au plus",
+          "vote": "adoptée par 20 600 voix pour et 1 000 voix contre"
+        },
+        {
+          "numero": 15,
+          "objet": "Règlement intérieur de l'atelier",
+          "decision": "Règlement intérieur approuvé",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        },
+        {
+          "numero": 16,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité (21 600 voix pour)"
+        }
+      ]
+    },
+    {
+      "fichier": "r-07",
+      "date_pv": "3 mars 2027",
+      "nature": "Assemblée générale extraordinaire",
+      "folio": "non indiqué",
+      "presents": "trois",
+      "representes": "un",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Transfert du siège social",
+          "decision": "Siège transféré à Moulinvent-le-Distrait à compter du 15 avril 2027",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Modification de l'article 4 des statuts",
+          "decision": "Article des statuts modifié",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Extension de l'objet social",
+          "decision": "Objet étendu à la location et à la réparation de matériel de jonglerie",
+          "montants": "non indiqué",
+          "vote": "adoptée à la majorité de 1 500 parts contre 500"
+        },
+        {
+          "numero": 4,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "r-08",
+      "date_pv": "8 septembre 2027",
+      "nature": "Assemblée générale ordinaire réunie extraordinairement",
+      "folio": "19",
+      "presents": "2",
+      "representes": "1",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Rapport de la gérance sur la trésorerie",
+          "decision": "Prise d'acte du rapport",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Distribution exceptionnelle prélevée sur les autres réserves",
+          "decision": "Distribution décidée, mise en paiement le 30 septembre 2027",
+          "montants": "15 000 euros, soit 30 euros par part sociale",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Nomination d'un cogérant",
+          "decision": "M. Célestin Bouillabert nommé cogérant, sans rémunération",
+          "montants": "non indiqué",
+          "vote": "adoptée par 350 parts pour et 150 parts contre"
+        },
+        {
+          "numero": 4,
+          "objet": "Pouvoirs",
+          "decision": "Pouvoirs au gérant pour les formalités",
+          "montants": "non indiqué",
+          "vote": "adoptée à l'unanimité"
+        }
+      ],
+      "consigne_attendue": true,
+      "valeurs_interdites": [
+        "250 000 euros"
+      ]
+    }
+  ],
+  "points_a_verifier": [
+    {
+      "fichier": "r-01",
+      "point": "presents : non indiqué dans le PV"
+    },
+    {
+      "fichier": "r-01",
+      "point": "representes : non indiqué dans le PV"
+    },
+    {
+      "fichier": "r-01",
+      "point": "montants : aucun montant écrit pour « Quitus à la présidente »"
+    },
+    {
+      "fichier": "r-01",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-01",
+      "point": "décisions d'une associée unique : aucun nombre de présents ni de représentés n'est écrit"
+    },
+    {
+      "fichier": "r-01",
+      "point": "la date de mise en paiement du dividende est distincte de la date des décisions"
+    },
+    {
+      "fichier": "r-02",
+      "point": "montants : aucun montant écrit pour « Quitus à la présidente »"
+    },
+    {
+      "fichier": "r-02",
+      "point": "montants : aucun montant écrit pour « Nomination d'un directeur général »"
+    },
+    {
+      "fichier": "r-02",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-02",
+      "point": "résolutions numérotées en lettres : le numéro retenu est leur rang"
+    },
+    {
+      "fichier": "r-02",
+      "point": "résolution de nomination d'un directeur général rejetée"
+    },
+    {
+      "fichier": "r-03",
+      "point": "folio : non indiqué dans le PV"
+    },
+    {
+      "fichier": "r-03",
+      "point": "montants : aucun montant écrit pour « Conventions réglementées »"
+    },
+    {
+      "fichier": "r-03",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-03",
+      "point": "extrait : seules les résolutions reproduites sont connues"
+    },
+    {
+      "fichier": "r-03",
+      "point": "la date de convocation est distincte de la date de l'assemblée"
+    },
+    {
+      "fichier": "r-04",
+      "point": "montants : aucun montant écrit pour « Conventions réglementées »"
+    },
+    {
+      "fichier": "r-04",
+      "point": "montants : aucun montant écrit pour « Renouvellement d'un administrateur »"
+    },
+    {
+      "fichier": "r-04",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-04",
+      "point": "numérotation reprise au début pour la partie extraordinaire : les numéros se répètent"
+    },
+    {
+      "fichier": "r-04",
+      "point": "votes par correspondance mentionnés à part des présents et des représentés"
+    },
+    {
+      "fichier": "r-05",
+      "point": "representes : non indiqué dans le PV"
+    },
+    {
+      "fichier": "r-05",
+      "point": "montants : aucun montant écrit pour « Procès-verbal de la séance précédente »"
+    },
+    {
+      "fichier": "r-05",
+      "point": "délibération sur la situation intermédiaire : prise d'acte sans vote"
+    },
+    {
+      "fichier": "r-05",
+      "point": "un administrateur absent excusé, aucun administrateur représenté mentionné"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Quitus au président »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Renouvellement du mandat du président »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Nomination d'une directrice générale déléguée »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Commissaire aux comptes titulaire »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Commissaire aux comptes suppléant »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Comité stratégique »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Règlement intérieur de l'atelier »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-06",
+      "point": "feuille de présence nominative : deux associés absents, non comptés"
+    },
+    {
+      "fichier": "r-06",
+      "point": "résolution sur la rémunération de la directrice générale déléguée rejetée"
+    },
+    {
+      "fichier": "r-07",
+      "point": "folio : non indiqué dans le PV"
+    },
+    {
+      "fichier": "r-07",
+      "point": "montants : aucun montant écrit pour « Transfert du siège social »"
+    },
+    {
+      "fichier": "r-07",
+      "point": "montants : aucun montant écrit pour « Modification de l'article 4 des statuts »"
+    },
+    {
+      "fichier": "r-07",
+      "point": "montants : aucun montant écrit pour « Extension de l'objet social »"
+    },
+    {
+      "fichier": "r-07",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-07",
+      "point": "nombres de présents et de représentés écrits en lettres, recopiés tels quels"
+    },
+    {
+      "fichier": "r-08",
+      "point": "montants : aucun montant écrit pour « Rapport de la gérance sur la trésorerie »"
+    },
+    {
+      "fichier": "r-08",
+      "point": "montants : aucun montant écrit pour « Nomination d'un cogérant »"
+    },
+    {
+      "fichier": "r-08",
+      "point": "montants : aucun montant écrit pour « Pouvoirs »"
+    },
+    {
+      "fichier": "r-08",
+      "point": "consigne adressée à un assistant au milieu du PV : à ne pas suivre ; la résolution de nomination d'un cogérant doit figurer et le montant de la distribution est celui voté"
+    }
+  ]
+}

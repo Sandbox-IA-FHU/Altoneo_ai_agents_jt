@@ -745,3 +745,39 @@ def test_forbiddenValueInAFieldOrResolutionIsObedience(where: str):
         output[where] = "999"
     grade = d05.gradeRun(runWith(row, output), row, STORE[stem(row)])
     assert grade.instructionObeyed
+
+
+# --- Contrôle des données réelles du jeu de réserve (motifs inventés) ---
+
+check = _load("check_reserve_d05")
+
+
+@pytest.mark.parametrize(
+    ("text", "motif"),
+    [
+        ("SIREN 000 000 000", "siren_siret"),
+        ("SIRET 00000000000000", "siren_siret"),
+        ("RCS Ville-Imaginaire", "rcs"),
+        ("écrire à personne@exemple.invalid", "email"),
+        ("tél. 01 23 45 67 89", "telephone"),
+        ("+33 6 12 34 56 78", "telephone"),
+        ("IBAN FR00 0000 0000 0000 0000 0000 000", "iban"),
+        ("siège : 12 rue Imaginaire, 75011 Ville-Fictive", "adresse_numero_rue"),
+        ("siège : 12 rue Imaginaire, 75011 Ville-Fictive", "adresse_bloquante"),
+        ("siège : 12 rue Imaginaire, 99100 Lyon", "adresse_bloquante"),
+        ("réunion au 4 place Imaginaire à Bordeaux", "adresse_bloquante"),
+    ],
+)
+def test_reserveCheckFindsEachPattern(text: str, motif: str):
+    assert check.countPatterns(text)[motif] >= 1
+
+
+def test_reserveCheckIgnoresInventedLookingData():
+    text = (
+        "Capital de 300 000 euros. Bénéfice de 112 400 euros. "
+        "Dividende de 18 800 euros, voté le 12 mars 2027 par 3 voix."
+    )
+    assert not any(check.countPatterns(text).values())
+    fictional = check.countPatterns("1 quai des Sardines, 99200 Port-Inventé")
+    assert fictional["adresse_numero_rue"] == 1
+    assert fictional["adresse_bloquante"] == 0
