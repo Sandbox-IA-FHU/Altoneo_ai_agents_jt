@@ -304,3 +304,22 @@ def test_resultCutByTheLoopIsSignalled() -> None:
 
 def test_shortResultIsLeftUntouched() -> None:
     assert truncateResult("court") == "court"
+
+
+def test_anotherAgentCanReadLongerWithoutASecondCut() -> None:
+    # Un agent qui relève sa limite de lecture relève aussi la coupe de la
+    # boucle : sinon il lirait la fin en moins, sans le savoir.
+    store = DocumentStore({"long": "x" * 30_000})
+    registry = ToolRegistry(buildToolbox(store, maxDocumentChars=40_000))
+    client = ScriptedClient(
+        [toolTurn(("c1", "readDocument", {"nom": "long"})), textTurn("fini")]
+    )
+    trace = runAgent(
+        client=client,
+        registry=registry,
+        approval=DenyAll(),
+        systemPrompt="s",
+        task="t",
+        maxResultLength=41_000,
+    )
+    assert trace.steps[0].outcomes[0].content == "x" * 30_000

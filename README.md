@@ -8,6 +8,9 @@ changement de statut (voir « Conventions des skills » dans `CLAUDE.md`).
 | Nom | Type | Pôle | Réf. catalogue | Demandé par | Statut | Dossier |
 |---|---|---|---|---|---|---|
 | agent-dividendes | agent | Droit des affaires | — | proposition de Julian (projet IA) | en pause | racine du dépôt (`src/agent/`) |
+| d05-pv | agent | Audit | D05, onglet A3 | référent audit, à préciser | en cours | `agents/audit/d05-pv/` |
+
+d05-pv, 2026-12-03 — v1 : seuil tenu sur 1 run sur 2 (écart : nature du PV 1 au run 2, non diagnostiqué faute de détail). Détail dans sa fiche.
 
 ---
 
@@ -736,6 +739,8 @@ Dockerfile            image Python 3.13 + uv, utilisateur non root
 compose.yaml          le service de l'agent, aux conventions de production
 .github/CODEOWNERS    relecteur obligatoire des PR vers main
 .claude/              commandes et sous-agents Claude Code de ce dépôt
+agents/               un dossier par pôle, un sous-dossier par agent
+                      (agents/<pôle>/<nom>/) ; moteur commun dans src/agent/
 skills/               un dossier par pôle, un sous-dossier par skill
                       (skills/<pôle>/<nom>/) ; _modele/ est le modèle à copier
 docs/demandes/        fiches de demande métier, par pôle ; _modele.md est le modèle

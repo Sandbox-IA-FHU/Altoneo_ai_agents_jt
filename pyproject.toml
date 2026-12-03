@@ -5,6 +5,8 @@ description = "Agent d'extraction des dividendes depuis les procès-verbaux d'as
 requires-python = ">=3.13"
 dependencies = [
     "openai>=3.37,<4",
+    # Agent audit/d05-pv : la chaîne écrit le masque D05 en .xlsx.
+    "openpyxl==3.1.5",
 ]
 
 [dependency-groups]
@@ -42,6 +44,7 @@ ignore = [
 # Un script en ligne de commande a le droit d'afficher.
 "scripts/*" = ["T20"]
 "skills/*/*/scripts/*" = ["T20"]
+"agents/*/*/scripts/*" = ["T20"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "skills/*/*/tests"]
+testpaths = ["tests", "skills/*/*/tests", "agents/*/*/tests"]

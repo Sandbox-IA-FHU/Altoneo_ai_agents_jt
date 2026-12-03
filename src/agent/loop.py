@@ -62,6 +62,7 @@ def executeCall(
     call: ToolCall,
     registry: ToolRegistry,
     approval: ApprovalPolicy,
+    maxResultLength: int = MAX_RESULT_LENGTH,
 ) -> ToolOutcome:
     """Exécute un appel d'outil, après validation si l'outil est sensible.
 
@@ -86,15 +87,15 @@ def executeCall(
     except ToolError as error:
         return ToolOutcome(call=call, content=f"Erreur : {error}", isError=True)
 
-    return ToolOutcome(call=call, content=truncateResult(str(result)))
+    return ToolOutcome(call=call, content=truncateResult(str(result), maxResultLength))
 
 
-def truncateResult(content: str) -> str:
+def truncateResult(content: str, maxLength: int = MAX_RESULT_LENGTH) -> str:
     """Coupe un résultat trop long, et le dit."""
-    if len(content) <= MAX_RESULT_LENGTH:
+    if len(content) <= maxLength:
         return content
-    return content[:MAX_RESULT_LENGTH] + RESULT_TRUNCATED_TEXT.format(
-        shown=MAX_RESULT_LENGTH, total=len(content)
+    return content[:maxLength] + RESULT_TRUNCATED_TEXT.format(
+        shown=maxLength, total=len(content)
     )
 
 
@@ -126,8 +127,14 @@ def runAgent(
     systemPrompt: str,
     task: str,
     maxIterations: int = MAX_ITERATIONS,
+    maxResultLength: int = MAX_RESULT_LENGTH,
 ) -> Trace:
-    """Fait tourner l'agent sur une tâche et rend la trace complète."""
+    """Fait tourner l'agent sur une tâche et rend la trace complète.
+
+    `maxResultLength` garde la valeur de l'agent dividendes par défaut ; un
+    agent qui lit plus long passe la sienne, au moins égale à sa limite de
+    lecture et à l'avis de coupe.
+    """
     startedAt = time.monotonic()
     messages: list[dict[str, object]] = [{"role": "user", "content": task}]
     schemas = registry.schemas()
@@ -155,7 +162,8 @@ def runAgent(
             break
 
         outcomes = tuple(
-            executeCall(call, registry, approval) for call in turn.toolCalls
+            executeCall(call, registry, approval, maxResultLength)
+            for call in turn.toolCalls
         )
         steps.append(
             Step(

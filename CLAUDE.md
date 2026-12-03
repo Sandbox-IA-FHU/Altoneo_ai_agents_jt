@@ -578,6 +578,37 @@ précisément pour n'afficher que des noms d'outils et des compteurs. Tests :
 `test_traceSummaryLeaksNoContent`, et pour la réflexion du modèle
 `test_reasoningNeverReachesHistoryOrTrace`.
 
+## Structure multi-agents
+
+Le dépôt porte plusieurs agents sur le LLM local, qui partagent un moteur.
+
+- **Moteur commun : `src/agent/`.** Boucle plafonnée, client, registre
+  d'outils, validation, configuration, magasin de documents et
+  `readDocument`. Toutes les règles de ce fichier sur le moteur (« Les
+  quatre choses à ne pas casser », la charge, la réflexion) valent pour
+  chaque agent.
+- **Un dossier par agent : `agents/<pôle>/<nom>/`** (kebab-case, sans
+  accents) : `README.md` (la fiche : statut, seuil écrit avant toute
+  mesure, journal daté), `prompts/agent_vN.md`, `scripts/` (points d'entrée
+  et code propre à l'agent : lecture de sa sortie, notation, export),
+  `exemples/` (jeu **inventé** et son corrigé), `evaluations/runs/`,
+  `tests/`. Branche `agent/<pôle>-<nom>`, commits préfixés `[<nom>]`.
+- **Un service compose par agent**, `agent-<pôle>-<nom>`, qui reprend la
+  configuration commune `x-agent` de `compose.yaml`. Les données réelles
+  sont montées en lecture seule au lancement, jamais copiées dans le dépôt.
+- **L'agent dividendes reste où il est** (`prompts/`, `evaluations/`,
+  `scripts/` et ses modules `dividends.py`, `grading.py`, `evaluation.py`
+  dans `src/agent/`) : il n'est pas déplacé, ses runs commités le citent.
+- **Un changement du moteur ne change pas ce qu'un autre agent envoie au
+  modèle.** Prompt, description et schéma de `readDocument`, limites de
+  lecture : ce qui doit varier devient un paramètre, avec pour défaut la
+  valeur actuelle, et un test garde le schéma de l'agent dividendes à
+  l'identique (`test_dividendsReadDocumentSchemaIsFrozen`). Sinon, ses
+  runs ne se comparent plus.
+- Chaque agent suit les mêmes règles de mesure : seuil écrit avant le
+  premier run, deux runs par configuration, prompt sans suite de quatre
+  mots commune avec son jeu, `outil_interdit_appele` et inventions à 0.
+
 ## Conventions des skills
 
 Le dépôt accueille aussi des skills Claude, rangés par pôle :

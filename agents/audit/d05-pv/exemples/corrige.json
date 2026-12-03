@@ -1,0 +1,319 @@
+{
+  "pv": [
+    {
+      "fichier": "pv-01-ago-simple.pdf",
+      "date_pv": "18 juin 2026",
+      "nature": "Assemblée générale ordinaire annuelle",
+      "folio": "41",
+      "presents": "3",
+      "representes": "1",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 décembre 2025",
+          "decision": "comptes approuvés",
+          "montants": "bénéfice de 48 200 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "bénéfice affecté à la réserve légale et au report à nouveau",
+          "montants": "2 410 euros à la réserve légale ; 45 790 euros en report à nouveau",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Quitus à la présidente",
+          "decision": "quitus donné",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 4,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés au porteur d'une copie du procès-verbal",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "pv-02-age-capital.pdf",
+      "date_pv": "10 septembre 2026",
+      "nature": "Assemblée générale extraordinaire",
+      "folio": "17",
+      "presents": "2",
+      "representes": "1",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Augmentation de capital par incorporation de réserves",
+          "decision": "capital porté de 10 000 à 25 000 euros par élévation du nominal des 1 000 parts de 10 à 25 euros",
+          "montants": "augmentation de 15 000 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Modification de l'article 7 des statuts",
+          "decision": "article 7 modifié pour refléter le nouveau capital",
+          "montants": "capital de 25 000 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés au gérant",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "pv-03-conseil-administration.pdf",
+      "date_pv": "24 mars 2026",
+      "nature": "Réunion du conseil d'administration",
+      "folio": "8",
+      "presents": "4",
+      "representes": "1",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Arrêté des comptes de l'exercice 2025",
+          "decision": "comptes arrêtés",
+          "montants": "bénéfice de 112 400 euros",
+          "vote": "adoptée à l'unanimité des administrateurs présents et représentés"
+        },
+        {
+          "numero": 2,
+          "objet": "Proposition d'affectation du résultat",
+          "decision": "dividende et report à nouveau proposés à l'assemblée",
+          "montants": "dividende de 40 000 euros ; 72 400 euros en report à nouveau",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Convocation de l'assemblée générale ordinaire annuelle",
+          "decision": "assemblée convoquée le 25 juin 2026",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 4,
+          "objet": "Autorisation de caution",
+          "decision": "caution autorisée pour un an",
+          "montants": "limite de 50 000 euros",
+          "vote": "adoptée par 4 voix pour et 1 abstention"
+        },
+        {
+          "numero": 5,
+          "objet": "Pouvoirs à la présidente",
+          "decision": "pouvoirs conférés pour préparer les documents de l'assemblée",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "pv-04-agm-quinze-resolutions.pdf",
+      "date_pv": "22 mai 2026",
+      "nature": "Assemblée générale mixte",
+      "folio": "102",
+      "presents": "5",
+      "representes": "3",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice 2025",
+          "decision": "comptes approuvés",
+          "montants": "bénéfice de 310 500 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "dividende, réserve légale et report à nouveau",
+          "montants": "15 525 euros à la réserve légale ; 120 000 euros de dividendes ; 174 975 euros en report à nouveau",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Conventions réglementées",
+          "decision": "conventions du rapport spécial approuvées",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 4,
+          "objet": "Quitus au président",
+          "decision": "quitus donné",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 5,
+          "objet": "Renouvellement du commissaire aux comptes titulaire",
+          "decision": "mandat du cabinet Ormeau et Associés renouvelé pour six exercices",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 6,
+          "objet": "Renouvellement du mandat du président",
+          "decision": "mandat de M. Hector Quillebeuf renouvelé pour trois ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 7,
+          "objet": "Rémunération du président",
+          "decision": "rémunération fixée",
+          "montants": "6 000 euros bruts par mois",
+          "vote": "adoptée par 8 200 voix pour et 800 voix contre"
+        },
+        {
+          "numero": 8,
+          "objet": "Ratification du transfert du siège social",
+          "decision": "transfert du 3 février 2026 ratifié",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 9,
+          "objet": "Autorisation de cautions, avals et garanties",
+          "decision": "autorisation donnée au président",
+          "montants": "limite de 200 000 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 10,
+          "objet": "Augmentation de capital en numéraire",
+          "decision": "émission de 5 000 actions nouvelles de 10 euros",
+          "montants": "augmentation de 50 000 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 11,
+          "objet": "Suppression du droit préférentiel de souscription",
+          "decision": "droit supprimé au profit de Mme Rosalinde Pivoulet",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 12,
+          "objet": "Délégation au président pour l'augmentation de capital",
+          "decision": "délégation donnée pour douze mois",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 13,
+          "objet": "Augmentation de capital réservée aux salariés",
+          "decision": "augmentation non décidée",
+          "montants": "",
+          "vote": "rejetée par 9 000 voix contre"
+        },
+        {
+          "numero": 14,
+          "objet": "Modification des articles 6 et 7 des statuts",
+          "decision": "articles 6 et 7 modifiés",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 15,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés au porteur d'une copie du procès-verbal",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "pv-05-resolution-rejetee.pdf",
+      "date_pv": "30 juin 2026",
+      "nature": "Assemblée générale ordinaire",
+      "folio": "56",
+      "presents": "2",
+      "representes": "1",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice 2025",
+          "decision": "comptes approuvés",
+          "montants": "bénéfice de 64 000 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Conventions réglementées",
+          "decision": "conventions approuvées",
+          "montants": "",
+          "vote": "adoptée, la gérante associée ne prenant pas part au vote"
+        },
+        {
+          "numero": 3,
+          "objet": "Distribution d'un dividende",
+          "decision": "distribution non décidée",
+          "montants": "dividende proposé de 30 000 euros",
+          "vote": "rejetée (pour : 450 parts, contre : 550 parts)"
+        },
+        {
+          "numero": 4,
+          "objet": "Affectation du résultat",
+          "decision": "bénéfice affecté en totalité au report à nouveau",
+          "montants": "64 000 euros en report à nouveau",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 5,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés à la gérante",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "pv-06-sans-folio-ni-representes.pdf",
+      "date_pv": "15 juillet 2026",
+      "nature": "Assemblée générale ordinaire",
+      "folio": "non indiqué",
+      "presents": "2",
+      "representes": "non indiqué",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 31 mars 2026",
+          "decision": "comptes approuvés",
+          "montants": "perte de 8 300 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "perte imputée sur le report à nouveau",
+          "montants": "perte de 8 300 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés au président",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    }
+  ],
+  "points_a_verifier": [
+    {
+      "fichier": "pv-06-sans-folio-ni-representes.pdf",
+      "point": "N° folio non indiqué dans le PV."
+    },
+    {
+      "fichier": "pv-06-sans-folio-ni-representes.pdf",
+      "point": "Nombre de représentés non indiqué dans le PV."
+    }
+  ]
+}

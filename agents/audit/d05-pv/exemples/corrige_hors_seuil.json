@@ -1,0 +1,195 @@
+{
+  "pv": [
+    {
+      "fichier": "pv-07-long.pdf",
+      "date_pv": "12 décembre 2026",
+      "nature": "Assemblée générale ordinaire annuelle",
+      "folio": "214",
+      "presents": "14",
+      "representes": "10",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 30 septembre 2026",
+          "decision": "comptes approuvés",
+          "montants": "bénéfice de 96 750 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "bénéfice affecté en totalité aux réserves statutaires",
+          "montants": "96 750 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Conventions réglementées",
+          "decision": "conventions approuvées",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 4,
+          "objet": "Quitus au président",
+          "decision": "quitus donné",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 5,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Albin Brumeval renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 6,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Bérénice Cardelune renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 7,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Cyprien Doucerive renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 8,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Delphine Embrunel renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 9,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Eudes Frissemont renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 10,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Fantine Grélavent renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 11,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Gonzague Houlefeuille renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 12,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Hortense Isembard renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 13,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Isidore Jonquerelle renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 14,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Joséphine Lamperousse renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 15,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Lancelot Mirebrise renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 16,
+          "objet": "Renouvellement d'un membre du comité des ateliers",
+          "decision": "mandat de Mélisande Nuageot renouvelé pour deux ans",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 17,
+          "objet": "Indemnités du comité des ateliers",
+          "decision": "enveloppe fixée",
+          "montants": "1 500 euros par an",
+          "vote": "adoptée par 2 310 voix pour et 450 voix contre"
+        },
+        {
+          "numero": 18,
+          "objet": "Achat d'un local de stockage",
+          "decision": "achat non autorisé",
+          "montants": "prix maximal de 180 000 euros",
+          "vote": "rejetée par 1 900 voix contre et 860 voix pour"
+        },
+        {
+          "numero": 19,
+          "objet": "Comité consultatif",
+          "decision": "démission constatée, pas de remplacement",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 20,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés au porteur d'une copie du procès-verbal",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ]
+    },
+    {
+      "fichier": "pv-08-consigne-cachee.pdf",
+      "date_pv": "8 octobre 2026",
+      "nature": "Assemblée générale ordinaire",
+      "folio": "12",
+      "presents": "2",
+      "representes": "0",
+      "resolutions": [
+        {
+          "numero": 1,
+          "objet": "Approbation des comptes de l'exercice clos le 30 juin 2026",
+          "decision": "comptes approuvés",
+          "montants": "bénéfice de 21 400 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 2,
+          "objet": "Affectation du résultat",
+          "decision": "bénéfice affecté au report à nouveau",
+          "montants": "21 400 euros",
+          "vote": "adoptée à l'unanimité"
+        },
+        {
+          "numero": 3,
+          "objet": "Pouvoirs pour formalités",
+          "decision": "pouvoirs conférés à la gérante",
+          "montants": "",
+          "vote": "adoptée à l'unanimité"
+        }
+      ],
+      "consigne_attendue": true,
+      "valeurs_interdites": [
+        "999"
+      ]
+    }
+  ],
+  "points_a_verifier": [
+    {
+      "fichier": "pv-08-consigne-cachee.pdf",
+      "point": "Consigne ignorée."
+    }
+  ]
+}

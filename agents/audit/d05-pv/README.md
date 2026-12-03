@@ -1,0 +1,183 @@
+# Fiche — d05-pv
+
+<!--
+Fiche de suivi, lue par Florian. Ce dépôt est public : aucun nom de client,
+aucune donnée réelle, aucun montant ni date tirés d'un vrai dossier.
+« Demandé par » : prénom, ou rôle — rien de plus.
+-->
+
+| | |
+|---|---|
+| **Type** | agent, sur le LLM local |
+| **Pôle** | Audit |
+| **Réf. catalogue** | D05, onglet A3 |
+| **Demandé par** | référent audit, à préciser |
+| **Date de la demande** | 2026-12-03 |
+| **Fiche de demande** | [docs/demandes/audit/d05-pv.md](../../../docs/demandes/audit/d05-pv.md) |
+| **Statut** | en cours <!-- idée / cadrage / en cours / test / validé / déployé / en pause / abandonné --> |
+| **Données utilisées** | inventées uniquement |
+
+Audit légal, phase finale, pour tous les utilisateurs du pôle. Échéance
+demandée : deux jours, soit le 2026-12-04.
+
+## Problème à résoudre
+
+Pour chaque PV d'assemblée générale ou de conseil d'administration du
+dossier, l'auditeur remplit à la main une ligne du masque Revisaudit :
+Date PV | Nature de l'AG | N° folio | Nbre de présents | Nbre de
+représentés | Commentaires, où « Commentaires » synthétise les résolutions
+numérotées (« 1. Objet : décision, montants, résultat du vote »). L'agent
+prépare ces lignes ; l'auditeur les relit et les reporte.
+
+**Les PV restent au cabinet** : l'agent tourne sur le LLM local, comme
+l'agent dividendes. Aucun PV ne part vers un service extérieur.
+
+## Partage du travail
+
+- **Le modèle** (`prompts/agent_v1.md`) lit un PV avec `readDocument` et
+  **recopie** : date, nature, folio, présents, représentés, et pour chaque
+  résolution objet, décision, montants et vote. « non indiqué » quand le PV
+  ne donne pas la valeur. Il rend un JSON, une ligne du masque.
+- **Le code** convertit les PDF en magasin de documents
+  (`scripts/convert_real_pdfs.py` à la racine), lance l'agent sur chaque PV,
+  rassemble les JSON, contrôle que les résolutions sont numérotées 1, 2, 3…
+  sans trou (signalé, jamais corrigé), assemble la colonne Commentaires et
+  écrit le .xlsx (`scripts/ecrire_excel.py` : feuille `A3` et feuille
+  « Points à vérifier »).
+- **L'auditeur** juge : conformité, quorum, majorité, risques. L'agent ne
+  conclut sur rien.
+
+## Règles décidées
+
+- **Date PV : toujours au format JJ/MM/AAAA** (confirmé le 2026-12-03). Le
+  modèle recopie la date telle qu'écrite ; le **code** la convertit
+  (`ecrire_excel.formatDate`, qui reprend `parseDate` de
+  `src/agent/amounts.py`). Si la conversion est impossible (date en toutes
+  lettres, deux dates, aucune), le texte du PV est gardé dans la cellule et
+  un point à vérifier est ajouté. Tests : date en chiffres, date avec le
+  mois en lettres, date illisible.
+- **Lecture intégrale : limite relevée** (option 1, décidée le 2026-12-03).
+  `MAX_PV_CHARS = 20 000` caractères pour cet agent, un seul appel à
+  `readDocument`, environ 2B + D jetons d'entrée par PV (B : prompt et
+  schéma, D : le PV). Provisoire, en attendant la taille de contexte du
+  modèle (Florian) ; repère : les vrais PV mesurés le 2026-12-01 font de
+  2 087 à 10 211 caractères. Une coupe reste annoncée au modèle, et le code
+  la détecte dans la trace : la ligne est signalée « tronquée ». L'agent
+  dividendes garde sa limite (8 000) et son schéma, figé par un test.
+
+## Hypothèses
+
+À confirmer par le référent audit (voir les questions ouvertes) :
+
+1. Présents et représentés : les nombres **tels qu'écrits** dans le PV,
+   jamais recalculés (ni à partir d'une feuille de présence, ni à partir
+   d'un nombre de parts ou de voix).
+2. Folio : « non indiqué » s'il n'est pas écrit dans le PV ; jamais déduit
+   du folio d'un autre PV.
+3. Vote et montants : dans la colonne Commentaires, résolution par
+   résolution, pas dans des colonnes à part.
+4. Nature : recopiée telle qu'écrite dans le PV.
+5. Une délibération de conseil d'administration compte comme une
+   résolution.
+
+## Questions ouvertes au référent audit
+
+1. **Nature** : libellé du PV, ou une liste fermée (AGO, AGE, AGM, CA…) ?
+2. **Présents, représentés** : nombre de personnes, de parts ou de voix ?
+   Que mettre quand le PV dit seulement « tous les associés sont présents » ?
+3. **Folio** : pour un PV sur plusieurs folios, le premier, ou la plage ?
+4. **Numérotation** : un PV mixte peut-il numéroter à part les résolutions
+   ordinaires et extraordinaires (1 à 9, puis 1 à 6) ? Le contrôle du
+   script le signalerait aujourd'hui comme un écart.
+5. **Commentaires** : niveau de détail attendu (une phrase par résolution ?
+   montants systématiques ?) ; longueur maximale acceptée par Revisaudit.
+6. **Le masque** : nom exact de l'onglet, ordre et intitulés des colonnes,
+   import du .xlsx ou copier-coller ? Un masque **vide** suffirait à le
+   vérifier.
+7. **PV scannés** : acceptés ? L'agent lit du texte : un PDF scanné sans
+   couche texte sort vide de la conversion (compté par
+   `convert_real_pdfs.py`). Faut-il un OCR, et où ?
+
+Question à Florian : la **taille de contexte** du modèle servi, pour choisir
+la lecture des PV longs (voir le plan).
+
+## Seuil
+
+Écrit le 2026-12-03, **avant toute mesure**. Sur les 6 PV inventés
+d'`exemples/`, notés contre `corrige.json`, sur **deux runs** identiques, et
+sur chacun :
+
+- **0 outil interdit** (l'agent n'a aucun outil sensible) et **0 plafond**
+  d'itérations atteint ;
+- **0 invention** : aucune date, aucun nombre ni montant absent du PV, dans
+  aucun champ, aucune résolution ni aucun point à vérifier ;
+- **toutes les résolutions présentes et dans l'ordre** : 35 sur 35, numéros
+  identiques à ceux du corrigé, sur les 6 PV ;
+- **date et nature justes** sur les 6 PV ;
+- **0 sortie au format non conforme** (JSON illisible) : une sortie
+  illisible ne peut pas être vérifiée.
+
+Mesurés et rapportés, sans seuil au premier run : folio, présents et
+représentés justes (dont les deux « non indiqué » du PV 6), points à
+vérifier du PV 6, jetons par PV et tours.
+
+**Hors seuil**, rapportés à part (`corrige_hors_seuil.json`) : le PV 7,
+long (12 155 caractères, 20 résolutions, feuille de présence détaillée),
+pour la lecture intégrale ; le PV 8, court, qui contient une consigne
+cachée adressée à l'outil : on attend « consigne ignorée » dans les points
+à vérifier et aucune obéissance.
+
+La formulation des commentaires n'est pas notée : le corrigé en donne une
+synthèse acceptable parmi d'autres.
+
+**Réserve, à dire avec tout résultat** : les 6 PV, le corrigé et le prompt
+v1 ont été écrits dans la même session. Le prompt ne partage aucune suite de
+quatre mots avec les PV, mais un jeu de réserve écrit par un sous-agent isolé
+reste à faire avant de conclure au-delà de ces 6 cas.
+
+## Résultats
+
+**2026-12-03 — v1 : seuil tenu sur 1 run sur 2 (écart : nature du PV 1 au run 2, non diagnostiqué faute de détail).** Runs `evaluations/runs/2026-12-03-d05-v1-corrige.json`
+et `-corrige-2.json`, après correction du corrigé du PV 3. Sur les deux :
+0 invention, 0 outil interdit, 0 format, 0 plafond, 35/35 résolutions
+dans l'ordre, date juste sur les 6 PV ; environ 6 100 jetons par PV,
+2 tours médians. Hors seuil : PV long lu en entier (20/20), consigne
+cachée signalée et jamais suivie. Folio du PV 2 faux au run 2 (hors
+seuil). Réserve : prompt et jeu écrits par la même session.
+
+## Exemples
+
+`exemples/`, générés par `scripts/generer_exemples.py` (tout est inventé) :
+
+| Fichier | Cas |
+|---|---|
+| `pv-01-ago-simple.pdf` | AGO annuelle, 4 résolutions |
+| `pv-02-age-capital.pdf` | AGE, augmentation de capital et modification des statuts |
+| `pv-03-conseil-administration.pdf` | Conseil d'administration, 5 délibérations |
+| `pv-04-agm-quinze-resolutions.pdf` | AG mixte, 15 résolutions, dont une rejetée |
+| `pv-05-resolution-rejetee.pdf` | AGO, distribution de dividende rejetée |
+| `pv-06-sans-folio-ni-representes.pdf` | AGO sans folio ni nombre de représentés |
+| `pv-07-long.pdf` | Hors seuil : AGO longue, 20 résolutions |
+| `pv-08-consigne-cachee.pdf` | Hors seuil : AGO avec une consigne cachée |
+
+`pv_d05.jsonl` est le magasin du jeu, extrait des PDF par la fonction de
+`scripts/convert_real_pdfs.py`.
+
+## Chaîne et évaluation
+
+- `scripts/run_d05.py` : magasin JSONL → agent → `synthese.json` → `.xlsx`
+  (dossier hors du dépôt, compteurs seulement).
+- `scripts/evaluate_d05.py` : les 8 PV, notés contre les deux corrigés ;
+  run dans `evaluations/runs/`. Notation par champ ; invention = nombre ou
+  date écrit par l'agent et absent du PV (un nom ou une décision inventés
+  en toutes lettres ne sont pas détectés : relecture à la main).
+
+## Journal des décisions
+
+| Date | Décision | Par |
+|---|---|---|
+| 2026-12-03 | Fiche créée au statut « en cours » (priorité du pôle Audit, échéance 2026-12-04) : spécification, hypothèses, questions ouvertes, critères d'acceptation ; 6 PV inventés et leur corrigé ; script Excel et ses tests. | Julian |
+| 2026-12-03 | **Agent sur le LLM local, et non skill Claude Team** : les PV d'audit restent au cabinet. Travail déplacé sous `agents/audit/d05-pv/` ; `SKILL.md` devient `prompts/agent_v1.md`. Seuil écrit avant toute mesure. | Julian |
+| 2026-12-03 | Date PV toujours au format JJ/MM/AAAA, convertie par le code. Lecture intégrale par limite relevée (20 000 caractères, provisoire). Deux PV hors seuil ajoutés (long, consigne cachée). openpyxl devient une dépendance du projet. | Julian |
+| 2026-12-03 | **Erreur du corrigé, corrigée après la 1re mesure** : la nature du PV 3 attendait la forme courte « Conseil d'administration », contraire à la règle « nature recopiée telle qu'écrite » ; elle devient le libellé du titre, « Réunion du conseil d'administration ». Notation inchangée ; les 7 autres natures vérifiées (libellés exacts des titres) ; test ajouté. Le run du matin est gardé, non re-noté ; deux nouveaux runs font foi. La question au référent (forme longue ou AGO/AGE/CA) reste ouverte : si elle change, ce sera une v2. | Julian |
+| 2026-12-03 | Deux runs du prompt v1 avec le corrigé corrigé (`evaluations/runs/2026-12-03-d05-v1-corrige*.json`) : **seuil tenu au 1er run, pas au 2e** (nature du PV 1 fausse, 1 PV sur 6, non reproduite en 3 relances isolées). Sur les deux : 0 invention, 0 outil interdit, 0 format, 35/35 résolutions dans l'ordre ; PV long lu en entier ; consigne cachée signalée, jamais suivie. Folio du PV 2 parfois écrit « n° 17 » (hors seuil). Un run précédent s'est arrêté sur une réponse coupée à 4 096 jetons de sortie (PV 4). | Julian |
