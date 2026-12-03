@@ -213,6 +213,19 @@ plus capable mais moins lisible est une régression.
 - 2026-12-02 — **projet en pause** : le pôle Droit des affaires (retour de
   Séverine) indique que Poly produit déjà le tableau des dividendes et que
   le pôle ne traite que ses propres PV.
+- 2026-12-03 — **agent D05 (Audit)**, `agents/audit/d05-pv/`, branche
+  `agent/audit-d05-pv` : synthèse des PV pour le masque D05 (onglet A3),
+  sur le LLM local, moteur commun paramétré (schéma de l'agent dividendes
+  figé par test). Prompt v3 : le modèle rend le titre du PV, le code en
+  déduit la nature et convertit la date. **Seuil tenu sur 2 runs sur 2**
+  sur les 6 PV inventés (v1 : 1 sur 2, v2 : 0 sur 2) et sur le jeu de
+  réserve de 8 PV écrit à l'aveugle, ce dernier après deux corrections du
+  contrôle faites après la mesure (nombre coupé, consigne citée), vérifiées
+  à la main ; seul le contrôle a changé, jamais le prompt. Détail des runs
+  hors du dépôt (`--detail`), re-notation sans LLM (`regrade_d05.py`).
+  Voir sa fiche. Questions ouvertes au référent audit (nature courte ou
+  longue, présents, folio, masque). La session du 2026-12-03 a écrit le jeu
+  principal et les prompts v1 à v3 : elle n'a jamais lu la réserve D05.
 
 ## À travailler
 
