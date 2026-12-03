@@ -33,7 +33,7 @@ from agent.loop import MAX_ITERATIONS
 from agent.toolbox import DocumentStore
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_PROMPT = AGENT_DIR / "prompts/agent_v2.md"
+DEFAULT_PROMPT = AGENT_DIR / "prompts/agent_v3.md"
 JSON_NAME = "synthese.json"
 XLSX_NAME = "synthese-pv-D05.xlsx"
 

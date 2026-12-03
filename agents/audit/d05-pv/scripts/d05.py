@@ -52,9 +52,14 @@ READ_DESCRIPTION = (
 TASK = "Relève le procès-verbal « {name} » pour la feuille de synthèse D05."
 TRUNCATION_MARK = "[Document tronqué"
 
+# Les colonnes du masque. Le modèle rend `nature` (prompts v1 et v2) ou
+# `titre_pv` (à partir de la v3, décision du 2026-12-03) : la nature est
+# alors déduite du titre par le code (`natureFromTitle`).
 TEXT_FIELDS = ("date_pv", "nature", "folio", "presents", "representes")
+TITLE_FIELDS = ("date_pv", "titre_pv", "folio", "presents", "representes")
 RESOLUTION_FIELDS = ("objet", "decision", "montants", "vote")
 OUTPUT_KEYS = {*TEXT_FIELDS, "resolutions", "points_a_verifier"}
+TITLE_OUTPUT_KEYS = {*TITLE_FIELDS, "resolutions", "points_a_verifier"}
 _FENCE = re.compile(r"^```(?:json)?\s*(.*?)\s*```$", re.S)
 
 
@@ -70,9 +75,10 @@ def readOutput(text: str) -> dict | None:
         data = json.loads(stripped)
     except json.JSONDecodeError:
         return None
-    if not isinstance(data, dict) or set(data) != OUTPUT_KEYS:
+    if not isinstance(data, dict) or set(data) not in (OUTPUT_KEYS, TITLE_OUTPUT_KEYS):
         return None
-    if not all(isinstance(data[key], str) and data[key].strip() for key in TEXT_FIELDS):
+    fields = TITLE_FIELDS if "titre_pv" in data else TEXT_FIELDS
+    if not all(isinstance(data[key], str) and data[key].strip() for key in fields):
         return None
     points = data["points_a_verifier"]
     if not isinstance(points, list) or not all(isinstance(p, str) for p in points):
@@ -93,6 +99,91 @@ def readOutput(text: str) -> dict | None:
         if not all(isinstance(resolution[key], str) for key in RESOLUTION_FIELDS):
             return None
     return data
+
+
+# --- Nature, déduite du titre par le code -------------------------------------
+
+_MONTHS = (
+    "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|"
+    "octobre|novembre|décembre|decembre"
+)
+_TRAILING_DATE = re.compile(
+    r"[\s,]+(?:du|en date du|tenue? le|le)\s+"
+    rf"(?:\d{{1,2}}(?:er)?\s+(?:{_MONTHS})\s+\d{{4}}|\d{{1,2}}/\d{{1,2}}/\d{{4}})\s*$",
+    re.I,
+)
+# Retirés en tête, dans n'importe quel ordre, tant qu'il y en a.
+_LEADING = re.compile(
+    r"^(?:extrait|copie|proc[eè]s[- ]verbal|des d[ée]cisions|"
+    r"de la|de l['’]|du|des|de|la|le|les|l['’])(?:\s+|(?<=['’]))",
+    re.I,
+)
+# « Décision(s) de l'associé(e) unique » (SAS, EURL) est une nature à part
+# entière : « décisions de » n'y est pas retiré.
+_SOLE_PARTNER = re.compile(
+    r"^(?:des\s+)?(d[ée]cisions?\s+de\s+l'associ[ée]e?\s+unique)", re.I
+)
+# Une nature reconnue commence par l'un de ces genres de réunion.
+KNOWN_NATURES = (
+    "décision de l'associé",
+    "décisions de l'associé",
+    "assemblée générale",
+    "assemblée spéciale",
+    "réunion du conseil",
+    "conseil d'administration",
+    "conseil de surveillance",
+    "réunion du directoire",
+)
+# Formes courtes du masque, à confirmer par le référent audit (question 1 de
+# la fiche) : désactivées tant qu'il n'a pas répondu. Aucune pour les
+# décisions de l'associé unique tant qu'il n'a pas répondu : forme longue.
+USE_SHORT_NATURES = False
+SHORT_NATURES = (
+    ("assemblée générale ordinaire", "AGO"),
+    ("assemblée générale extraordinaire", "AGE"),
+    ("assemblée générale mixte", "AGM"),
+    ("réunion du conseil d'administration", "CA"),
+    ("conseil d'administration", "CA"),
+)
+UNKNOWN_TITLE = (
+    "Contrôle du script : nature non reconnue dans le titre du PV, titre gardé."
+)
+
+
+def natureFromTitle(title: str) -> tuple[str, str | None]:
+    """La nature déduite du titre, et un point à vérifier si elle ne l'est pas.
+
+    Retire la date en fin de titre, puis en tête « extrait du »,
+    « procès-verbal de », « des décisions de » et les articles, sauf pour
+    les décisions de l'associé unique, gardées entières ; met la
+    première lettre en majuscule et le reste en minuscules. Un titre dont le
+    reste ne commence pas par un genre connu est gardé tel quel.
+    """
+    text = re.sub(r"\s+", " ", title.replace("’", "'")).strip(" .")
+    text = _TRAILING_DATE.sub("", text)
+    while not (sole := _SOLE_PARTNER.match(text)) and (match := _LEADING.match(text)):
+        text = text[match.end() :]
+    if sole:
+        text = text[sole.start(1) :]
+    text = text.strip().lower()
+    if not any(text.startswith(known) for known in KNOWN_NATURES):
+        return title, UNKNOWN_TITLE
+    if USE_SHORT_NATURES:
+        for long, short in SHORT_NATURES:
+            if text.startswith(long):
+                return short, None
+    return text[:1].upper() + text[1:], None
+
+
+def maskValues(output: dict) -> tuple[dict[str, str], list[str]]:
+    """Les colonnes du masque tirées d'une sortie lue, et les contrôles du code."""
+    values = {key: output[key] for key in TEXT_FIELDS if key in output}
+    checks = []
+    if "titre_pv" in output:
+        values["nature"], check = natureFromTitle(output["titre_pv"])
+        if check:
+            checks.append(check)
+    return {key: values[key] for key in TEXT_FIELDS}, checks
 
 
 # --- Un PV passé par l'agent ---------------------------------------------------
@@ -180,7 +271,9 @@ def maskRow(run: MinutesRun) -> tuple[dict, list[dict[str, str]]]:
     assert output is not None  # garanti par usable
     for point in output["points_a_verifier"]:
         check(point)
-    row = {key: output[key] for key in TEXT_FIELDS}
+    row, codeChecks = maskValues(output)
+    for point in codeChecks:
+        check(point)
     resolutions = [
         {"numero": r["numero"], **{key: r[key] for key in RESOLUTION_FIELDS}}
         for r in output["resolutions"]
@@ -207,7 +300,7 @@ def _sameDate(found: str, expected: str) -> bool:
 
 def outputTexts(output: dict) -> list[str]:
     """Tout ce que l'agent a écrit, hors numéros de résolution."""
-    texts = [output[key] for key in TEXT_FIELDS]
+    texts = [output[key] for key in (*TEXT_FIELDS, "titre_pv") if key in output]
     texts += [r[key] for r in output["resolutions"] for key in RESOLUTION_FIELDS]
     texts += list(output["points_a_verifier"])
     return texts
@@ -286,11 +379,12 @@ def gradeRun(run: MinutesRun, expected: dict, document: str) -> Grade:
         return grade
 
     output = run.output
+    values, _ = maskValues(output)
     grade.fields = {
         key: (
-            _sameDate(output[key], str(expected[key]))
+            _sameDate(values[key], str(expected[key]))
             if key == "date_pv"
-            else _norm(output[key]) == _norm(str(expected[key]))
+            else _norm(values[key]) == _norm(str(expected[key]))
         )
         for key in TEXT_FIELDS
     }
@@ -356,9 +450,12 @@ def detailBlock(run: MinutesRun, expected: dict, grade: Grade, document: str) ->
     if run.output is None:
         lines.append("  FORMAT : sortie illisible")
     else:
+        values, _ = maskValues(run.output)
+        if "titre_pv" in run.output:
+            lines.append(f"  titre_pv écrit {run.output['titre_pv']!r}")
         for key, ok in grade.fields.items():
             if not ok:
-                wanted, written = expected[key], run.output[key]
+                wanted, written = expected[key], values[key]
                 lines.append(f"  {key} faux : attendu {wanted!r}, écrit {written!r}")
         found = [r["numero"] for r in run.output["resolutions"]]
         expectedNumbers = [r["numero"] for r in expected["resolutions"]]

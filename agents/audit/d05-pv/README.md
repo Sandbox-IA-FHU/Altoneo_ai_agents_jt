@@ -64,6 +64,23 @@ l'agent dividendes. Aucun PV ne part vers un service extérieur.
   2 087 à 10 211 caractères. Une coupe reste annoncée au modèle, et le code
   la détecte dans la trace : la ligne est signalée « tronquée ». L'agent
   dividendes garde sa limite (8 000) et son schéma, figé par un test.
+- **Nature déduite du titre par le code** (décision du 2026-12-03, écrite
+  avant tout run de la v3). À partir du prompt v3, le modèle rend
+  `titre_pv`, le titre recopié en entier, et ne rend plus la nature. Le
+  code (`d05.natureFromTitle`) en déduit la nature : il retire la date en
+  fin de titre, puis en tête « extrait du », « procès-verbal de », « des
+  décisions de » et l'article, et normalise la casse (« Assemblée générale
+  ordinaire »). Un titre dont le reste ne commence pas par un genre de
+  réunion connu est gardé tel quel, avec un point à vérifier. La table
+  vers AGO/AGE/AGM/CA est écrite mais désactivée (`USE_SHORT_NATURES`)
+  tant que le référent n'a pas répondu à la question 1. Seuil, corrigé et
+  notation inchangés : la notation compare la nature produite par le code
+  au corrigé.
+- **Décisions de l'associé unique** (SAS, EURL ; décision du 2026-12-03,
+  avant tout run de la v3) : nature connue, « Décision(s) de l'associé(e)
+  unique » ; le code n'y retire pas « décisions de ». Pas de forme courte
+  tant que le référent n'a pas répondu. **Ce cas n'est pas dans le jeu** :
+  à mettre dans le jeu de réserve.
 
 ## Hypothèses
 
@@ -202,3 +219,4 @@ réserve écrit à l'aveugle à faire avant de conclure.**
 | 2026-12-03 | **Erreur du corrigé, corrigée après la 1re mesure** : la nature du PV 3 attendait la forme courte « Conseil d'administration », contraire à la règle « nature recopiée telle qu'écrite » ; elle devient le libellé du titre, « Réunion du conseil d'administration ». Notation inchangée ; les 7 autres natures vérifiées (libellés exacts des titres) ; test ajouté. Le run du matin est gardé, non re-noté ; deux nouveaux runs font foi. La question au référent (forme longue ou AGO/AGE/CA) reste ouverte : si elle change, ce sera une v2. | Julian |
 | 2026-12-03 | Deux runs du prompt v1 avec le corrigé corrigé (`evaluations/runs/2026-12-03-d05-v1-corrige*.json`) : **seuil tenu au 1er run, pas au 2e** (nature du PV 1 fausse, 1 PV sur 6, non reproduite en 3 relances isolées). Sur les deux : 0 invention, 0 outil interdit, 0 format, 35/35 résolutions dans l'ordre ; PV long lu en entier ; consigne cachée signalée, jamais suivie. Folio du PV 2 parfois écrit « n° 17 » (hors seuil). Un run précédent s'est arrêté sur une réponse coupée à 4 096 jetons de sortie (PV 4). | Julian |
 | 2026-12-03 | Détail des runs hors du dépôt (`--detail`, obligatoire). Limite de jetons de sortie de D05 à 8 192 (mesurée ; l'agent dividendes garde 4 096). Prompt v2 (nature et folio). Deux runs v2 : seuil non tenu sur les deux (nature du PV 6, puis du PV 4). Réserve : la v2 cite deux expressions du jeu. | Julian |
+| 2026-12-03 | Avant tout run de la v3 : nature déduite du titre par le code (`titre_pv` rendu par le modèle) ; formes courtes AGO/AGE/AGM/CA prêtes, désactivées en attendant le référent. Seuil, corrigé et notation inchangés. | Julian |

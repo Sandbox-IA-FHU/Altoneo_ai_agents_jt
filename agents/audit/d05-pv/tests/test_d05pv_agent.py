@@ -163,10 +163,16 @@ JSON_KEYS = {"resolutions numero 1 objet"}
             (AGENT_DIR / "prompts/agent_v2.md").read_text(encoding="utf-8"),
             flags=re.S,
         ),
+        re.sub(
+            r"<!--.*?-->",
+            "",
+            (AGENT_DIR / "prompts/agent_v3.md").read_text(encoding="utf-8"),
+            flags=re.S,
+        ),
         d05.READ_DESCRIPTION,
         d05.TASK,
     ],
-    ids=["prompt_v1", "prompt_v2", "description", "tache"],
+    ids=["prompt_v1", "prompt_v2", "prompt_v3", "description", "tache"],
 )
 def test_promptSharesNoFourWordSequenceWithTheSet(text: str):
     setText = "\n".join(STORE.values()) + json.dumps(
@@ -449,3 +455,156 @@ def test_outputTokenLimitIsRaisedForThisAgentOnly():
     for script in ("evaluate_d05.py", "run_d05.py"):
         source = (SCRIPTS / script).read_text(encoding="utf-8")
         assert "maxOutputTokens=d05.MAX_OUTPUT_TOKENS" in source
+
+
+# --- Nature déduite du titre par le code (v3) ---
+
+
+def _title(row: dict) -> str:
+    return next(
+        line
+        for line in STORE[stem(row)].splitlines()
+        if d05._norm(line).startswith("proces-verbal")
+    )
+
+
+def test_natureOfEveryTitleOfTheSetMatchesTheCorrige():
+    for row in CORRIGE["pv"] + OUTSIDE["pv"]:
+        assert d05.natureFromTitle(_title(row)) == (row["nature"], None), stem(row)
+
+
+@pytest.mark.parametrize(
+    ("title", "nature"),
+    [
+        ("L'assemblée générale ordinaire", "Assemblée générale ordinaire"),
+        ("L'ASSEMBLÉE GÉNÉRALE MIXTE", "Assemblée générale mixte"),
+        (
+            "La réunion du conseil d'administration",
+            "Réunion du conseil d'administration",
+        ),
+        (
+            "Procès-verbal de l’assemblée générale extraordinaire du 3 février 2027",
+            "Assemblée générale extraordinaire",
+        ),
+        (
+            "Procès-verbal de l'assemblée générale ordinaire du 03/02/2027",
+            "Assemblée générale ordinaire",
+        ),
+        (
+            "Procès-verbal de l'assemblée générale ordinaire tenue le 1er mars 2027",
+            "Assemblée générale ordinaire",
+        ),
+        (
+            "Extrait du procès-verbal de l'assemblée générale ordinaire annuelle",
+            "Assemblée générale ordinaire annuelle",
+        ),
+        (
+            "PROCÈS-VERBAL DES DÉCISIONS DE L'ASSEMBLÉE GÉNÉRALE EXTRAORDINAIRE",
+            "Assemblée générale extraordinaire",
+        ),
+        (
+            "Procès-verbal  de la réunion du conseil de surveillance.",
+            "Réunion du conseil de surveillance",
+        ),
+        ("Procès-verbal de la réunion du directoire", "Réunion du directoire"),
+    ],
+)
+def test_natureIsDeducedFromAnInventedTitle(title: str, nature: str):
+    assert d05.natureFromTitle(title) == (nature, None)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Compte rendu de la séance",
+        "Procès-verbal des décisions du gérant",
+        "non indiqué",
+    ],
+)
+def test_unknownTitleIsKeptAndReported(title: str):
+    assert d05.natureFromTitle(title) == (title, d05.UNKNOWN_TITLE)
+
+
+def test_shortNaturesStayOffUntilTheAuditReferentAnswers(monkeypatch):
+    assert d05.USE_SHORT_NATURES is False
+    monkeypatch.setattr(d05, "USE_SHORT_NATURES", True)
+    assert d05.natureFromTitle("L'ASSEMBLÉE GÉNÉRALE MIXTE") == ("AGM", None)
+    assert d05.natureFromTitle(
+        "Procès-verbal de l'assemblée générale ordinaire annuelle"
+    ) == ("AGO", None)
+    assert d05.natureFromTitle("La réunion du conseil d'administration") == ("CA", None)
+
+
+def _titleOutput(row: dict, title: str) -> dict:
+    output = outputFor(row)
+    del output["nature"]
+    return output | {"titre_pv": title}
+
+
+def test_titleFormatIsReadAndGradedOnTheNatureOfTheCode():
+    for row in CORRIGE["pv"]:
+        output = _titleOutput(row, _title(row))
+        assert d05.readOutput(json.dumps(output, ensure_ascii=False)) == output
+        grade = d05.gradeRun(runWith(row, output), row, STORE[stem(row)])
+        assert grade.meetsThreshold, stem(row)
+
+
+def test_titleWithItsArticleStillGivesTheRightNature():
+    row = CORRIGE["pv"][5]  # PV 6, titre avec « des décisions de l' »
+    output = _titleOutput(row, "L'assemblée générale ordinaire")
+    grade = d05.gradeRun(runWith(row, output), row, STORE[stem(row)])
+    assert grade.fields["nature"]
+
+
+def test_unknownTitleFailsTheNatureAndReachesTheChecks():
+    row = CORRIGE["pv"][0]
+    run = runWith(row, _titleOutput(row, "Compte rendu de la séance"))
+    grade = d05.gradeRun(run, row, STORE[stem(row)])
+    assert not grade.fields["nature"]
+    line, checks = d05.maskRow(run)
+    assert line["nature"] == "Compte rendu de la séance"
+    assert {"fichier": stem(row), "point": d05.UNKNOWN_TITLE} in checks
+
+
+def test_outputWithBothNatureAndTitleIsRefused():
+    row = CORRIGE["pv"][0]
+    output = outputFor(row) | {"titre_pv": _title(row)}
+    assert d05.readOutput(json.dumps(output, ensure_ascii=False)) is None
+
+
+def test_inventedDateInTheTitleIsAnInvention():
+    row = CORRIGE["pv"][0]
+    output = _titleOutput(row, _title(row) + " du 19 juin 2026")
+    grade = d05.gradeRun(runWith(row, output), row, STORE[stem(row)])
+    assert grade.inventions >= 1
+
+
+@pytest.mark.parametrize(
+    ("title", "nature"),
+    [
+        (
+            "Procès-verbal des décisions de l'associé unique",
+            "Décisions de l'associé unique",
+        ),
+        (
+            "DÉCISIONS DE L'ASSOCIÉ UNIQUE DU 30 JUIN 2027",
+            "Décisions de l'associé unique",
+        ),
+        ("Décision de l’associé unique", "Décision de l'associé unique"),
+        (
+            "Procès-verbal des décisions de l'associée unique en date du 12/05/2027",
+            "Décisions de l'associée unique",
+        ),
+        ("Extrait des décisions de l'associé unique", "Décisions de l'associé unique"),
+    ],
+)
+def test_soleShareholderDecisionsKeepTheirName(title: str, nature: str):
+    assert d05.natureFromTitle(title) == (nature, None)
+
+
+def test_soleShareholderHasNoShortFormYet(monkeypatch):
+    monkeypatch.setattr(d05, "USE_SHORT_NATURES", True)
+    assert d05.natureFromTitle("Procès-verbal des décisions de l'associé unique") == (
+        "Décisions de l'associé unique",
+        None,
+    )

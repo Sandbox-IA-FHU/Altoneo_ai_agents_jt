@@ -40,7 +40,7 @@ from agent.toolbox import DocumentStore
 AGENT_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = AGENT_DIR.parents[2]
 EXAMPLES = AGENT_DIR / "exemples"
-DEFAULT_PROMPT = AGENT_DIR / "prompts/agent_v2.md"
+DEFAULT_PROMPT = AGENT_DIR / "prompts/agent_v3.md"
 DEFAULT_DOCUMENTS = EXAMPLES / "pv_d05.jsonl"
 THRESHOLD_SET = EXAMPLES / "corrige.json"
 OUTSIDE_SET = EXAMPLES / "corrige_hors_seuil.json"
