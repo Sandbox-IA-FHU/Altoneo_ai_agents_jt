@@ -3,14 +3,16 @@
 <!--
 Fiche de suivi, lue par Florian. Ce dépôt est public : aucun nom de client,
 aucune donnée réelle, aucun montant ni date tirés d'un vrai dossier.
-« Demandé par » : prénom et pôle, ou rôle — rien de plus.
+« Demandé par » : prénom, ou rôle — rien de plus.
 -->
 
 | | |
 |---|---|
-| **Demandé par** | <!-- prénom, pôle --> |
+| **Pôle** | <!-- Droit des affaires, Audit… --> |
+| **Réf. catalogue** | <!-- identifiant et onglet du catalogue (Audit), sinon « — » --> |
+| **Demandé par** | <!-- prénom, ou rôle --> |
 | **Date de la demande** | <!-- AAAA-MM-JJ --> |
-| **Fiche de demande** | <!-- docs/demandes/<nom>.md, ou « aucune » --> |
+| **Fiche de demande** | <!-- docs/demandes/<pôle>/<nom>.md, ou « aucune » --> |
 | **Statut** | idée <!-- idée / cadrage / en cours / test / validé / déployé / en pause / abandonné --> |
 | **Données utilisées** | inventées uniquement |
 

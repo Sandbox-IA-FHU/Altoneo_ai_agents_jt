@@ -5,9 +5,9 @@
 Les agents et skills de ce dépôt. Une ligne par projet, mise à jour à chaque
 changement de statut (voir « Conventions des skills » dans `CLAUDE.md`).
 
-| Nom | Type | Pôle | Demandé par | Statut | Dossier |
-|---|---|---|---|---|---|
-| agent-dividendes | agent | Droit des affaires | proposition de Julian (projet IA) | en pause | racine du dépôt (`src/agent/`) |
+| Nom | Type | Pôle | Réf. catalogue | Demandé par | Statut | Dossier |
+|---|---|---|---|---|---|---|
+| agent-dividendes | agent | Droit des affaires | — | proposition de Julian (projet IA) | en pause | racine du dépôt (`src/agent/`) |
 
 ---
 
@@ -736,8 +736,9 @@ Dockerfile            image Python 3.13 + uv, utilisateur non root
 compose.yaml          le service de l'agent, aux conventions de production
 .github/CODEOWNERS    relecteur obligatoire des PR vers main
 .claude/              commandes et sous-agents Claude Code de ce dépôt
-skills/               un dossier par skill ; _modele/ est le modèle à copier
-docs/demandes/        fiches de demande métier ; _modele.md est le modèle
+skills/               un dossier par pôle, un sous-dossier par skill
+                      (skills/<pôle>/<nom>/) ; _modele/ est le modèle à copier
+docs/demandes/        fiches de demande métier, par pôle ; _modele.md est le modèle
 CONVENTIONS-PYTHON.md règles d'écriture du Python — à lire avant le 1er commit
 ```
 

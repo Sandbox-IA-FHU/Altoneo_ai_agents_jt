@@ -4,13 +4,14 @@
 Fiche de demande métier, remplie avant tout cadrage. Ce dépôt est public :
 aucun nom de client, aucun montant, aucune date ni pièce tirés d'un vrai
 dossier. Reformuler un exemple réel en exemple inventé.
-Copier ce fichier en docs/demandes/<nom>.md (kebab-case, sans accents).
+Copier ce fichier en docs/demandes/<pôle>/<nom>.md (kebab-case, sans accents).
 -->
 
 | | |
 |---|---|
 | **Demandeur** | <!-- prénom ou rôle --> |
 | **Pôle** | |
+| **Réf. catalogue** | <!-- Audit : identifiant et onglet, sinon « — » --> |
 | **Date** | <!-- AAAA-MM-JJ --> |
 
 ## Besoin exprimé

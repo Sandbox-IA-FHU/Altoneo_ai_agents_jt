@@ -41,6 +41,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Un script en ligne de commande a le droit d'afficher.
 "scripts/*" = ["T20"]
+"skills/*/*/scripts/*" = ["T20"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "skills/*/tests"]
+testpaths = ["tests", "skills/*/*/tests"]

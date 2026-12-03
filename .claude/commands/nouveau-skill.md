@@ -8,18 +8,26 @@ Arguments éventuels : $ARGUMENTS
 
 ## 1. Recueillir les informations
 
-Demande ce qui manque dans les arguments, en une seule question groupée :
+**Le pôle d'abord**, seul : Droit des affaires, Audit, ou un autre. Il décide
+du dossier (`skills/<pôle>/`, kebab-case sans accents) et de la question
+suivante. Un pôle sans dossier : le dire, et ne créer le dossier qu'avec
+accord.
 
-- **le nom** : en français, kebab-case, sans accents ;
-- **le demandeur** : prénom et pôle, ou rôle — aucun nom de client ;
+Puis, en une seule question groupée, ce qui manque dans les arguments :
+
+- **pour l'Audit, la référence du catalogue** : identifiant et onglet
+  (ex. « D05, onglet A3 ») ;
+- **le nom** : en français, kebab-case, sans accents. Pour l'Audit, il
+  commence par l'identifiant du catalogue en minuscules (`d05-…`) ;
+- **le demandeur** : prénom, ou rôle — aucun nom de client ; « à préciser »
+  s'il n'est pas connu ;
 - **le besoin** : deux ou trois phrases, sans donnée réelle.
 
-Si le pôle n'est pas donné, écris « à préciser » : ne le devine pas.
-
 Refuse et redemande si le nom ne respecte pas `^[a-z0-9]+(-[a-z0-9]+)*$`,
-commence par `_`, ou si `skills/<nom>/` ou la branche `skill/<nom>` existe
-déjà. Si le besoin cite un client, un montant ou une date réels, dis-le et
-demande une reformulation inventée : ce dépôt est public.
+commence par `_`, ne commence pas par l'identifiant du catalogue (Audit), ou
+si `skills/<pôle>/<nom>/` ou la branche `skill/<pôle>-<nom>` existe déjà. Si
+le besoin cite un client, un montant ou une date réels, dis-le et demande une
+reformulation inventée : ce dépôt est public.
 
 ## 2. Avant de toucher à Git
 
@@ -32,23 +40,24 @@ demande une reformulation inventée : ce dépôt est public.
 
 ```bash
 git fetch origin
-git switch -c skill/<nom> origin/staging
-cp -r skills/_modele skills/<nom>
+git switch -c skill/<pôle>-<nom> origin/staging
+cp -r skills/_modele skills/<pôle>/<nom>
 ```
 
 Puis :
 
-- `skills/<nom>/SKILL.md` : `name: <nom>` ; laisse la `description` et les
-  sections à remplir, avec leurs commentaires.
-- `skills/<nom>/README.md` : titre, Demandé par, Date de la demande (date du
-  jour, lue par `date`), Problème à résoudre (le besoin, reformulé sans
-  l'enrichir), statut « idée », fiche de demande (`docs/demandes/<nom>.md`
-  si elle existe, sinon « aucune »), première ligne datée du journal.
+- `skills/<pôle>/<nom>/SKILL.md` : `name: <nom>` ; laisse la `description` et
+  les sections à remplir, avec leurs commentaires.
+- `skills/<pôle>/<nom>/README.md` : titre, Pôle, Réf. catalogue (« — » hors
+  catalogue), Demandé par, Date de la demande (date du jour, lue par
+  `date`), Problème à résoudre (le besoin, reformulé sans l'enrichir),
+  statut « idée », fiche de demande (`docs/demandes/<pôle>/<nom>.md` si elle
+  existe, sinon « aucune »), première ligne datée du journal.
 - Statuts possibles, pour la fiche comme pour l'index : idée, cadrage, en
   cours, test, validé, déployé, en pause, abandonné. Un skill neuf est
   « idée ».
 - `README.md` racine : une ligne à la fin du tableau « Index » —
-  `| <nom> | skill | <pôle> | <demandeur> | idée | skills/<nom>/ |`.
+  `| <nom> | skill | <pôle> | <réf. catalogue> | <demandeur> | idée | skills/<pôle>/<nom>/ |`.
 
 ## 4. Rendre la main
 

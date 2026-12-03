@@ -580,19 +580,25 @@ précisément pour n'afficher que des noms d'outils et des compteurs. Tests :
 
 ## Conventions des skills
 
-Le dépôt accueille aussi des skills Claude, un par dossier sous `skills/`,
-tous bâtis sur `skills/_modele/` (`/nouveau-skill` fait la copie). Ce qui
+Le dépôt accueille aussi des skills Claude, rangés par pôle :
+`skills/<pôle>/<nom>/`, tous bâtis sur `skills/_modele/` (`/nouveau-skill`
+fait la copie). Dossiers de pôle actuels : `droit-des-affaires/`, `audit/`
+(kebab-case, sans accents), les mêmes sous `docs/demandes/`. Ce qui
 précède sur l'agent dividendes ne s'applique pas tel quel à un skill ; ce qui
 suit, si.
 
 Skills destinés à Claude Team ; mode de déploiement à confirmer avec Florian.
 
 - **Nom** : en français, kebab-case, **sans accents** (minuscules, chiffres,
-  tirets : c'est la contrainte du champ `name` de `SKILL.md`). Le dossier, le
-  `name` et la branche portent le même nom.
-- **Branche** : `skill/<nom>`, créée depuis `origin/staging`, et intégrée
-  dans `staging` comme une branche personnelle (rebase, puis PR vers
-  `staging`).
+  tirets : c'est la contrainte du champ `name` de `SKILL.md`). Le dossier et
+  le `name` portent le même nom. **Audit** : le nom commence par
+  l'identifiant du catalogue, en minuscules (`d05-synthese-pv` pour D05).
+- **Réf. catalogue** : identifiant et onglet du catalogue (Audit), dans la
+  fiche et dans l'index ; « — » pour un skill hors catalogue.
+- **Branche** : `skill/<pôle>-<nom>` (`skill/audit-d05-synthese-pv`), créée
+  depuis `origin/staging`, et intégrée dans `staging` comme une branche
+  personnelle (rebase, puis PR vers `staging`). `skill/tableau-dividendes-client`,
+  créée avant cette règle, garde son nom.
 - **Commits** : préfixe `[<nom>]`, puis la règle habituelle (français,
   impératif). C'est la seule exception à « sans préfixe », et elle ne vaut
   que pour les commits d'un skill.
@@ -601,14 +607,17 @@ Skills destinés à Claude Team ; mode de déploiement à confirmer avec Florian
   changement de statut y est daté dans le journal.
 - **Index** : la ligne du skill dans l'index du `README.md` racine est mise à
   jour dans le même commit que tout changement de statut.
-- **Tests** : `skills/*/tests` est dans les `testpaths` de `pytest`. Pas de
+- **Tests** : `skills/*/*/tests` est dans les `testpaths` de `pytest`. Pas de
   `__init__.py` dans ces dossiers, et des fichiers nommés
   `test_<nom-sans-tirets>_*.py` : deux fichiers de test de même nom dans deux
   skills font échouer la collecte.
 - **Données** : inventées uniquement, dans `exemples/` comme dans `tests/`.
   Aucune donnée réelle, aucun nom de client ; « Demandé par » se limite au
   prénom et au pôle, ou au rôle.
-- Une demande métier s'écrit d'abord dans `docs/demandes/` (modèle :
+- **Scripts** : un script de skill déclare ses dépendances dans son en-tête
+  uv ; le dépôt ne les ajoute qu'au groupe `dev`, pour les tests. Il refuse
+  d'écrire dans le dépôt (repéré par `.git`) et n'écrase aucun fichier.
+- Une demande métier s'écrit d'abord dans `docs/demandes/<pôle>/` (modèle :
   `docs/demandes/_modele.md`), puis se cadre (`/cadrer`) avant tout code.
 
 ## Commandes et sous-agents
