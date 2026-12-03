@@ -8,10 +8,12 @@ aucune donnée réelle, aucun montant ni date tirés d'un vrai dossier.
 
 | | |
 |---|---|
-| **Demandé par** | Séverine, pôle Droit des affaires |
+| **Pôle** | Droit des affaires |
+| **Réf. catalogue** | — |
+| **Demandé par** | Séverine |
 | **Date de la demande** | 2026-12-02 |
-| **Fiche de demande** | [docs/demandes/tableau-dividendes-client.md](../../docs/demandes/tableau-dividendes-client.md) |
-| **Statut** | cadrage <!-- idée / cadrage / en cours / test / validé / déployé / en pause / abandonné --> |
+| **Fiche de demande** | [docs/demandes/droit-des-affaires/tableau-dividendes-client.md](../../../docs/demandes/droit-des-affaires/tableau-dividendes-client.md) |
+| **Statut** | en pause <!-- idée / cadrage / en cours / test / validé / déployé / en pause / abandonné --> |
 | **Données utilisées** | inventées uniquement |
 
 ## Problème à résoudre
@@ -111,3 +113,4 @@ Chaque changement de statut se reporte dans l'index du README racine. -->
 | 2026-12-02 | Fiche créée, statut « idée ». | Julian |
 | 2026-12-02 | Spécification de la demande écrite, questions ouvertes listées ; pas de script de mise en forme avant cadrage. | Julian |
 | 2026-12-02 | Statut « cadrage ». Montant de la phrase = colonne (e) ligne total, constaté sur un tableau réel ; règle de date de Séverine notée, différente de celle de l'agent : question ouverte. | Julian |
+| 2026-12-03 | Statut « en pause » : le pôle Droit des affaires est en pause, priorité au skill Audit D05. Le script de mise en forme et ses tests sont écrits ; les questions ouvertes restent posées. Rangé sous `skills/droit-des-affaires/`. | Julian |

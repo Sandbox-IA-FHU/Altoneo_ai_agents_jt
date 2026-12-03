@@ -8,7 +8,7 @@ changement de statut (voir « Conventions des skills » dans `CLAUDE.md`).
 | Nom | Type | Pôle | Réf. catalogue | Demandé par | Statut | Dossier |
 |---|---|---|---|---|---|---|
 | agent-dividendes | agent | Droit des affaires | — | proposition de Julian (projet IA) | en pause | racine du dépôt (`src/agent/`) |
-| tableau-dividendes-client | skill | Droit des affaires | — | Séverine | cadrage | `skills/tableau-dividendes-client/` |
+| tableau-dividendes-client | skill | Droit des affaires | — | Séverine | en pause | `skills/droit-des-affaires/tableau-dividendes-client/` |
 
 ---
 

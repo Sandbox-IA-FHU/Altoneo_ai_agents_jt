@@ -5,7 +5,7 @@
 """Génère l'exemple INVENTÉ de tableau des dividendes, avant mise en forme.
 
     docker compose run --rm agent-dividendes uv run --script \\
-        skills/tableau-dividendes-client/scripts/generate_example.py
+        skills/droit-des-affaires/tableau-dividendes-client/scripts/generate_example.py
 
 Tout est inventé : société, associés et montants. La forme (police, titre,
 format des montants) est une supposition sur la sortie de Poly, à vérifier

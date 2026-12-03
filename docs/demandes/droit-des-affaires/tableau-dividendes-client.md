@@ -28,7 +28,7 @@ fréquence non chiffrés à ce jour.
 ## Pistes
 
 - Un skill Claude Team qui applique la mise en forme au document Poly :
-  `skills/tableau-dividendes-client/` (spécification et questions ouvertes
+  `skills/droit-des-affaires/tableau-dividendes-client/` (spécification et questions ouvertes
   dans sa fiche).
 - Le code fait les contrôles (e = c + d, net = a − e) et signale les écarts
   sans les corriger ; le montant de la phrase est recopié du tableau, jamais
