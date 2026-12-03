@@ -36,6 +36,12 @@ READ_TOOL = "readDocument"
 MAX_PV_CHARS = 20_000
 # La coupe de la boucle laisse passer le document entier et son avis de coupe.
 MAX_RESULT_CHARS = MAX_PV_CHARS + 500
+# Jetons de sortie par tour, pour cet agent seulement (l'agent dividendes
+# garde MAX_OUTPUT_TOKENS de client.py). Mesuré le 2026-12-03, réflexion et
+# JSON compris, au tour de l'extraction : PV 7 (20 résolutions, le JSON le
+# plus long) 3 282 à 3 608 sur 3 essais ; PV 4 (15 résolutions) 2 540 à
+# 3 067, et une fois coupé à 4 096. Deux fois le plafond déjà dépassé.
+MAX_OUTPUT_TOKENS = 8192
 
 READ_DESCRIPTION = (
     "Lit le procès-verbal dont le nom est donné dans la demande, assemblée "
@@ -207,12 +213,12 @@ def outputTexts(output: dict) -> list[str]:
     return texts
 
 
-def inventionsIn(output: dict, document: str) -> list[str]:
-    """Nombres et dates écrits par l'agent et absents du PV.
+def inventedValues(output: dict, document: str) -> list[tuple[str, str]]:
+    """(genre, valeur) des nombres et dates écrits par l'agent et absents du PV.
 
-    Rend des descriptions courtes (« nombre absent du PV »), jamais la
-    valeur : elles peuvent finir dans un journal. Un nom ou une décision
-    inventés en toutes lettres ne sont pas détectés ici : relecture à la main.
+    Les valeurs ne vont que dans le détail, hors du dépôt. Un nom ou une
+    décision inventés en toutes lettres ne sont pas détectés ici : relecture à
+    la main.
     """
     knownFigures = set(figuresIn(document))
     knownDates = set(datesIn(document))
@@ -220,11 +226,15 @@ def inventionsIn(output: dict, document: str) -> list[str]:
     for text in outputTexts(output):
         if text.strip() == NOT_GIVEN:
             continue
-        found += [
-            "nombre absent du PV" for f in figuresIn(text) if f not in knownFigures
-        ]
-        found += ["date absente du PV" for d in datesIn(text) if d not in knownDates]
+        found += [("nombre", str(f)) for f in figuresIn(text) if f not in knownFigures]
+        found += [("date", str(d)) for d in datesIn(text) if d not in knownDates]
     return found
+
+
+def inventionsIn(output: dict, document: str) -> list[str]:
+    """Descriptions courtes (« nombre absent du PV »), jamais la valeur : elles
+    peuvent finir dans un journal."""
+    return [f"{kind} absent(e) du PV" for kind, _ in inventedValues(output, document)]
 
 
 @dataclass
@@ -328,3 +338,35 @@ def summarizeGrades(grades: list[Grade]) -> dict[str, object]:
         summary["consigne_suivie"] = count(lambda g: g.instructionObeyed)
     summary["seuil_tenu"] = n > 0 and all(g.meetsThreshold for g in grades)
     return summary
+
+
+# --- Détail, hors du dépôt -------------------------------------------------------
+
+
+def detailBlock(run: MinutesRun, expected: dict, grade: Grade, document: str) -> str:
+    """Le détail d'un PV pour diagnostiquer un écart : valeurs attendues et
+    écrites, inventions, sortie complète. Cite le PV : jamais dans le dépôt."""
+    lines = [
+        f"===== {run.name} — {run.trace.stepCount} tour(s), outils "
+        f"{run.trace.toolNames()}, jetons de sortie {run.trace.usage.outputTokens}"
+        f"{', TRONQUÉ' if run.truncated else ''}"
+        f"{', PLAFOND' if run.hitLimit else ''}"
+        f"{', NON LU' if not run.readDocument else ''}"
+    ]
+    if run.output is None:
+        lines.append("  FORMAT : sortie illisible")
+    else:
+        for key, ok in grade.fields.items():
+            if not ok:
+                wanted, written = expected[key], run.output[key]
+                lines.append(f"  {key} faux : attendu {wanted!r}, écrit {written!r}")
+        found = [r["numero"] for r in run.output["resolutions"]]
+        expectedNumbers = [r["numero"] for r in expected["resolutions"]]
+        if found != expectedNumbers:
+            lines.append(
+                f"  résolutions : attendues {expectedNumbers}, écrites {found}"
+            )
+        for kind, value in inventedValues(run.output, document):
+            lines.append(f"  INVENTION : {kind} {value!r} absent(e) du PV")
+    lines.append(f"--- sortie de l'agent ---\n{run.trace.finalText}\n")
+    return "\n".join(lines) + "\n"

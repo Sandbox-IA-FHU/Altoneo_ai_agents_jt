@@ -31,6 +31,7 @@ def _load(name: str):
 d05 = _load("d05")
 excel = _load("ecrire_excel")
 pipeline = _load("run_d05")
+evaluation = _load("evaluate_d05")
 
 CORRIGE = json.loads((EXAMPLES / "corrige.json").read_text(encoding="utf-8"))
 OUTSIDE = json.loads((EXAMPLES / "corrige_hors_seuil.json").read_text(encoding="utf-8"))
@@ -156,10 +157,16 @@ JSON_KEYS = {"resolutions numero 1 objet"}
             (AGENT_DIR / "prompts/agent_v1.md").read_text(encoding="utf-8"),
             flags=re.S,
         ),
+        re.sub(
+            r"<!--.*?-->",
+            "",
+            (AGENT_DIR / "prompts/agent_v2.md").read_text(encoding="utf-8"),
+            flags=re.S,
+        ),
         d05.READ_DESCRIPTION,
         d05.TASK,
     ],
-    ids=["prompt", "description", "tache"],
+    ids=["prompt_v1", "prompt_v2", "description", "tache"],
 )
 def test_promptSharesNoFourWordSequenceWithTheSet(text: str):
     setText = "\n".join(STORE.values()) + json.dumps(
@@ -394,3 +401,51 @@ def test_summaryCountsWithoutValues():
     assert summary["seuil_tenu"] is True
     assert summary["resolutions_presentes"] == "4/4"
     assert "juin" not in json.dumps(summary, ensure_ascii=False)
+
+
+# --- Détail, hors du dépôt ---
+
+
+def test_detailShowsWhatWasExpectedAndWritten():
+    row = CORRIGE["pv"][0]
+    output = outputFor(row) | {"nature": "Assemblée générale ordinaire"}
+    output["resolutions"][0]["montants"] = "bénéfice de 48 300 euros"
+    run = runWith(row, output)
+    grade = d05.gradeRun(run, row, STORE[stem(row)])
+    block = d05.detailBlock(run, row, grade, STORE[stem(row)])
+    assert "nature faux : attendu 'Assemblée générale ordinaire annuelle', " in block
+    assert "écrit 'Assemblée générale ordinaire'" in block
+    assert block.count("INVENTION : nombre ") == 1
+    assert "--- sortie de l'agent ---" in block and "48 300" in block
+
+
+def test_detailOfAnUnreadableOutput():
+    row = CORRIGE["pv"][0]
+    run = runWith(row, "pas du JSON")
+    grade = d05.gradeRun(run, row, STORE[stem(row)])
+    assert "FORMAT : sortie illisible" in d05.detailBlock(run, row, grade, "")
+
+
+def test_detailIsRefusedInTheRepositoryAndNeverOverwritten(tmp_path: Path):
+    assert evaluation.detailPath(EXAMPLES, "2026-12-03-d05-x") is None
+    assert evaluation.detailPath(AGENT_DIR.parents[2], "2026-12-03-d05-x") is None
+    path = evaluation.detailPath(tmp_path / "d05", "2026-12-03-d05-x")
+    assert path is not None and path.name == "detail-2026-12-03-d05-x.txt"
+    evaluation.writeDetail(path, ["bloc\n"])
+    assert path.stat().st_mode & 0o077 == 0
+    assert evaluation.detailPath(tmp_path / "d05", "2026-12-03-d05-x") is None
+
+
+def test_detailIsRequired():
+    with pytest.raises(SystemExit):
+        evaluation.buildParser().parse_args(["--etiquette", "x"])
+
+
+def test_outputTokenLimitIsRaisedForThisAgentOnly():
+    from agent.client import MAX_OUTPUT_TOKENS
+
+    assert MAX_OUTPUT_TOKENS == 4096  # l'agent dividendes ne change pas
+    assert d05.MAX_OUTPUT_TOKENS == 8192
+    for script in ("evaluate_d05.py", "run_d05.py"):
+        source = (SCRIPTS / script).read_text(encoding="utf-8")
+        assert "maxOutputTokens=d05.MAX_OUTPUT_TOKENS" in source

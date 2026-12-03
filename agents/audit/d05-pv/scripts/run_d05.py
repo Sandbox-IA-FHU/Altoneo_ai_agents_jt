@@ -33,7 +33,7 @@ from agent.loop import MAX_ITERATIONS
 from agent.toolbox import DocumentStore
 
 AGENT_DIR = Path(__file__).resolve().parents[1]
-DEFAULT_PROMPT = AGENT_DIR / "prompts/agent_v1.md"
+DEFAULT_PROMPT = AGENT_DIR / "prompts/agent_v2.md"
 JSON_NAME = "synthese.json"
 XLSX_NAME = "synthese-pv-D05.xlsx"
 
@@ -90,7 +90,10 @@ def run(argv: list[str] | None = None, client=None) -> int:
             return 1
         logging.basicConfig(level=config.logLevel, format="%(levelname)s %(message)s")
         client = OpenAICompatibleClient(
-            baseUrl=config.baseUrl, model=config.model, apiKey=config.apiKey
+            baseUrl=config.baseUrl,
+            model=config.model,
+            apiKey=config.apiKey,
+            maxOutputTokens=d05.MAX_OUTPUT_TOKENS,
         )
 
     names = store.listNames()
