@@ -34,3 +34,6 @@ __pycache__/
 
 # Réglages locaux de Claude Code (règles de refus propres au poste)
 .claude/settings.local.json
+
+# Réglages locaux de Claude Code (règles de refus propres au poste)
+.claude/settings.local.json
