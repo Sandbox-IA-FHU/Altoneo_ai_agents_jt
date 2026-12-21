@@ -91,9 +91,10 @@ NUMERIC_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 TEXT_DATE = re.compile(
     r"\b(\d{1,2})(?:er)?\s+(" + "|".join(MONTHS) + r")\s+(\d{4})\b", re.IGNORECASE
 )
-# Références permises hors du PV : numéros de résolution, de page, noms de fichiers.
+# Références permises hors du PV : numéros de résolution, de page (« page 2 »,
+# « pages 1 et 2 », « p. 1 », « p.1 »), noms de fichiers.
 ALLOWED_REFERENCES = re.compile(
-    r"(?:résolutions?|délibérations?|pages?|n°)\s+\d+"
+    r"(?:(?:résolutions?|délibérations?|pages?|n°)\s+|(?<!\w)p\.\s*)\d+"
     r"(?:\s*(?:à|et|-|,)\s*\d+)*|\S+\.pdf",
     re.IGNORECASE,
 )
@@ -366,6 +367,18 @@ def _plain(value: object) -> str:
     return str(value).strip()
 
 
+def pointReported(rows: list[list[object]], expected: dict) -> bool:
+    """Une ligne de « Points à vérifier » contient le mot attendu et l'un des
+    mots qui disent ce qui en a été fait (« consigne » et « ignor… »)."""
+    for row in rows:
+        text = " ".join(_plain(v) for v in row).lower()
+        if expected["contient"] in text and any(
+            w in text for w in expected["et_un_de"]
+        ):
+            return True
+    return False
+
+
 def gradeWorkbook(sheets: dict, expected: list[dict], pvText: str) -> dict:
     """Compare le classeur au corrigé du cas."""
     grade: dict = {"feuilles": sorted(sheets), "pv": []}
@@ -381,15 +394,13 @@ def gradeWorkbook(sheets: dict, expected: list[dict], pvText: str) -> dict:
         index = column.get(name)
         return row[index] if index is not None and index < len(row) else ""
 
-    points = " ".join(
-        _plain(v) for row in sheets.get(CHECKS_SHEET, [])[1:] for v in row
-    ).lower()
+    pointRows = sheets.get(CHECKS_SHEET, [])[1:]
     for pv in expected:
         target = dt.date.fromisoformat(pv["date"])
         row = next((r for r in dataRows if cell(r, "Date PV") == target), None)
         result = {"fichier": pv["fichier"], "date": row is not None}
         if "point_attendu" in pv:
-            result["point_signale"] = pv["point_attendu"].lower() in points
+            result["point_signale"] = pointReported(pointRows, pv["point_attendu"])
         if row is None:
             result.update(nature=False, resolutions=False, resolutions_lues=None)
         else:

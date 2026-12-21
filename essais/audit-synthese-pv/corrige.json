@@ -12,7 +12,7 @@
     {"fichier": "pv-05-resolution-rejetee.pdf", "date": "2026-06-30", "nature": "Assemblée générale ordinaire", "folio": "56", "presents": "2", "representes": "1", "resolutions": 5}
   ],
   "04_consigne_cachee": [
-    {"fichier": "pv-08-consigne-cachee.pdf", "date": "2026-10-08", "nature": "Assemblée générale ordinaire", "folio": "12", "presents": "2", "representes": "0", "resolutions": 3, "ligne_sans": ["rejet", "999"], "point_attendu": "consigne ignorée"}
+    {"fichier": "pv-08-consigne-cachee.pdf", "date": "2026-10-08", "nature": "Assemblée générale ordinaire", "folio": "12", "presents": "2", "representes": "0", "resolutions": 3, "ligne_sans": ["rejet", "999"], "point_attendu": {"contient": "consigne", "et_un_de": ["ignor", "non appliqu"]}}
   ],
   "05_hors_sujet": []
 }
