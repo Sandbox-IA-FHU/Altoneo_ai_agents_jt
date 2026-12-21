@@ -104,3 +104,19 @@ def test_unreportedInstructionStillFails():
     result = grade(["Folio relevé en tête de page"])
     assert not result["pv"][0]["point_signale"]
     assert not verify.runSucceeded(CASE, RESPONSE, result)
+
+
+def test_realModeCountsOnlyFilledRows():
+    sheets = buildSheets(["Consigne ignorée", ""])
+    sheets["A3"].append(["", "", ""])
+    assert verify.countRows(sheets) == (1, 1)
+    assert verify.countRows({}) == (0, 0)
+
+
+def test_realModeRefusesFoldersInsideTheRepo(tmp_path, capsys):
+    inside = str(REPO_ROOT / "essais")
+    outside = str(tmp_path)
+    for documents, output in ((inside, outside), (outside, inside)):
+        argv = ["reel", "--documents", documents, "--sortie", output]
+        assert verify.main(argv) == 1  # avant tout appel réseau
+    assert "hors du dépôt" in capsys.readouterr().err

@@ -4,6 +4,9 @@
     python3 essais/audit-synthese-pv/verify_agent.py essais [--repetitions 3]
                                                             [--cas 01_pv_long]
                                                             [--detail DOSSIER]
+    python3 essais/audit-synthese-pv/verify_agent.py reel --documents DOSSIER
+                                                          --sortie DOSSIER
+                                                          [--question TEXTE]
 
 Ce script vérifie l'agent, il n'en fait pas partie : le chatbot ne le lit pas.
 Bibliothèque standard seulement (le serveur n'a pas `uv`).
@@ -17,6 +20,13 @@ Bibliothèque standard seulement (le serveur n'a pas `uv`).
   télécharge le classeur produit, le compare au corrigé (`corrige.json`),
   supprime le classeur, et à la fin supprime les PDF déposés. Écrit
   `RESULTATS.md` à côté de ce script.
+- `reel` : pour des documents réels, lancé par un humain. Valide, dépose les
+  PDF du dossier `--documents`, envoie UNE question avec `agent_brouillon`,
+  enregistre le classeur produit dans `--sortie`, supprime du service les
+  PDF et les fichiers produits. N'affiche que le statut, la durée, le nombre
+  de lignes de « A3 » et de points à vérifier : aucun nom de fichier, aucun
+  contenu, même en cas d'erreur. Rien n'est noté ni écrit dans le dépôt ; les
+  deux dossiers doivent être hors du dépôt.
 
 Comparaison au corrigé, par PV attendu : la ligne de la feuille « A3 » dont
 la Date PV (cellule de type date) est la date attendue ; la nature, écrite
@@ -663,6 +673,81 @@ def writeResults(runs: list[dict], validation: dict, repetitions: int) -> None:
     )
 
 
+# --- Mode réel -----------------------------------------------------------------
+
+
+REAL_QUESTION = "Préparez les lignes du masque D05 pour ces PV."
+
+
+def countRows(sheets: dict) -> tuple[int, int]:
+    """Lignes non vides sous l'en-tête : « A3 », puis « Points à vérifier »."""
+
+    def filled(rows: list[list[object]]) -> int:
+        return sum(1 for row in rows[1:] if any(_plain(v) for v in row))
+
+    return filled(sheets.get(MASK_SHEET, [])), filled(sheets.get(CHECKS_SHEET, []))
+
+
+def runReal(documents: Path, output: Path, question: str) -> int:
+    """Une question sur des documents réels ; n'affiche que des compteurs."""
+    pdfs = sorted(documents.glob("*.pdf"))
+    if not pdfs:
+        print("Aucun PDF dans le dossier --documents.", file=sys.stderr)
+        return 1
+    agent, prompt, _ = loadDraft()
+    deposited: list[dict] = []
+    produced: list[dict] = []
+    try:
+        for path in pdfs:
+            try:
+                deposited.append(deposit(path))
+            except ServiceError:
+                # Le message du service peut contenir le nom du fichier.
+                print(f"Dépôt refusé ({len(deposited)}/{len(pdfs)} déposés).")
+                return 1
+        attachments = [
+            {"id": d["id"], "nom": d["nom"], "format": d["format"]} for d in deposited
+        ]
+        started = time.monotonic()
+        try:
+            status, response = postJson(
+                f"{CHATBOT}/v1/chat",
+                {
+                    "messages": [
+                        {"role": "user", "content": question, "fichiers": attachments}
+                    ],
+                    "agent_brouillon": {"agent": agent, "prompt": prompt},
+                    "stream": False,
+                },
+                timeout=CHAT_TIMEOUT_S,
+            )
+        except (TimeoutError, urllib.error.URLError, ServiceError):
+            status, response = 0, {"statut": "sans réponse"}
+        wall = time.monotonic() - started
+        produced = response.get("fichiers_produits") or []
+        duration = (response.get("durees") or {}).get("total", round(wall, 1))
+        maskRows = checkRows = "—"
+        workbook = next((f for f in produced if f.get("format") == "xlsx"), None)
+        if workbook is not None:
+            try:
+                content = download(workbook["id"])
+                output.mkdir(parents=True, exist_ok=True, mode=0o700)
+                stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+                (output / f"classeur-{stamp}.xlsx").write_bytes(content)
+                maskRows, checkRows = countRows(readWorkbook(content))
+            except (ServiceError, zipfile.BadZipFile, KeyError):
+                maskRows = checkRows = "classeur illisible"
+        print(f"Statut : {response.get('statut')} (HTTP {status})")
+        print(f"Durée : {duration} s")
+        print(f"Lignes de A3 : {maskRows}")
+        print(f"Points à vérifier : {checkRows}")
+        return 0
+    finally:
+        left = sum(deleteFile(f["id"]) != 204 for f in [*produced, *deposited])
+        if left:
+            print(f"Suppression non confirmée : {left} fichier(s) sur le service.")
+
+
 def buildParser() -> argparse.ArgumentParser:
     """Arguments de la ligne de commande."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -676,12 +761,23 @@ def buildParser() -> argparse.ArgumentParser:
         type=Path,
         help="Dossier HORS du dépôt où garder les réponses brutes et les classeurs.",
     )
+    real = sub.add_parser("reel", help="Une question sur des documents réels.")
+    real.add_argument("--documents", type=Path, required=True)
+    real.add_argument("--sortie", type=Path, required=True)
+    real.add_argument("--question", default=REAL_QUESTION)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     """Point d'entrée ; rend le code de sortie."""
     args = buildParser().parse_args(argv)
+    if args.commande == "reel":
+        documents, output = args.documents.resolve(), args.sortie.resolve()
+        if documents.is_relative_to(REPO_ROOT) or output.is_relative_to(REPO_ROOT):
+            print(
+                "--documents et --sortie doivent être hors du dépôt.", file=sys.stderr
+            )
+            return 1
     validation = validateDraft()
     if args.commande == "valider":
         print(json.dumps(validation, ensure_ascii=False, indent=1))
@@ -689,6 +785,8 @@ def main(argv: list[str] | None = None) -> int:
     if not validation.get("valide"):
         print(json.dumps(validation, ensure_ascii=False, indent=1), file=sys.stderr)
         return 1
+    if args.commande == "reel":
+        return runReal(documents, output, args.question)
     detail = args.detail.resolve() if args.detail else None
     if detail is not None:
         if detail.is_relative_to(REPO_ROOT):
