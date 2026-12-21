@@ -31,3 +31,6 @@ __pycache__/
 
 # Divers
 .DS_Store
+
+# Réglages locaux de Claude Code (règles de refus propres au poste)
+.claude/settings.local.json
