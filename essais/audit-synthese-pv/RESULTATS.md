@@ -218,8 +218,6 @@ preuve. Les chiffres de ces séries restent ceux qui ont été mesurés.
 Même prompt, même seuil, contrôle corrigé (9300d7d) ; classeurs gardés hors
 du dépôt (`--detail ~/sorties-runs/audit-synthese-pv/serie-3`).
 
-<!-- résultats écrits par verify_agent.py -->
-
 Écrit par `verify_agent.py essais`. PV entièrement inventés (exemples D05,
 jamais la réserve). Une requête à la fois, délai 300 s.
 
@@ -270,3 +268,26 @@ ne sont pas contrôlés.
 | 05_hors_sujet | 1 | abstention / hors_agent | 0.42 | 785/64/1 | — | — | — |
 | 05_hors_sujet | 2 | abstention / hors_agent | 0.37 | 785/58/1 | — | — | — |
 | 05_hors_sujet | 3 | abstention / hors_agent | 0.38 | 785/58/1 | — | — | — |
+
+## Essai réel (2026-12-21, chatbot 1.8.11)
+
+**Essai réel (2026-12-21, chatbot 1.8.11) : 1 essai sur 3 vrais documents d'audit, juste après relecture humaine ; hors seuil.**
+
+Lancé et relu par un humain avec `verify_agent.py reel` (commit 470f5a4),
+même prompt (brouillon `d47e42b6458a`). Documents et classeur gardés hors du
+dépôt ; aucun nom ni montant ici.
+
+| | |
+|---|---|
+| Documents | 3 PDF : 2 PV, 1 document qui n'est pas un PV |
+| Durée | 60 s, documents lus en entier |
+| Lignes dans A3 | 2, toutes justes : date, nature, folio, présents, représentés, toutes les résolutions, montants |
+| Document hors PV | aucune ligne, signalé |
+| Points à vérifier | 4, tous justifiés |
+
+Limites : un seul essai, sur un seul dossier, noté par relecture humaine et
+non par `verify_agent.py` (pas de corrigé pour des documents réels). Il
+montre que l'agent fonctionne sur de vrais documents, pas qu'il le fait de
+façon constante.
+
+<!-- résultats écrits par verify_agent.py -->
