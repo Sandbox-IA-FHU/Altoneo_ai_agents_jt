@@ -479,10 +479,19 @@ def runCase(
             wall = time.monotonic() - started
             grade = None
             notes = []
-            for produced in response.get("fichiers_produits") or []:
+            for index, produced in enumerate(response.get("fichiers_produits") or []):
                 try:
-                    if produced.get("format") == "xlsx" and grade is None:
-                        sheets = readWorkbook(download(produced["id"]))
+                    toGrade = produced.get("format") == "xlsx" and grade is None
+                    content = b""
+                    if toGrade or detail is not None:
+                        content = download(produced["id"])
+                    if detail is not None:
+                        # Gardé hors du dépôt, avant la suppression sur le service.
+                        suffix = produced.get("format") or "bin"
+                        name = f"{case['cle']}-{attempt}-{index + 1}.{suffix}"
+                        (detail / name).write_bytes(content)
+                    if toGrade:
+                        sheets = readWorkbook(content)
                         grade = gradeWorkbook(sheets, expected, pvText)
                 except (ServiceError, zipfile.BadZipFile, KeyError) as error:
                     notes.append(f"classeur illisible : {error}")
@@ -654,7 +663,7 @@ def buildParser() -> argparse.ArgumentParser:
     trials.add_argument(
         "--detail",
         type=Path,
-        help="Dossier HORS du dépôt où garder les réponses brutes du chatbot.",
+        help="Dossier HORS du dépôt où garder les réponses brutes et les classeurs.",
     )
     return parser
 
