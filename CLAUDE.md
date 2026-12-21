@@ -69,6 +69,17 @@ horaire inhabituel : demander avant de supposer que le serveur est allumé.
 - Pousser au fil de l'eau, et toujours avant de s'arrêter un vendredi.
 - Commits en français, à l'impératif, sans préfixe.
 
+## Agents au format chatbot (depuis le 2026-12-21)
+
+Règle de Florian du 2026-12-21. Elle s'applique aux agents au format du
+chatbot IAltonéo (`apps/chatbot/agents/<id>/`). La règle `staging` → `main`
+ci-dessus vaut toujours pour l'ancien moteur.
+
+- Une branche `agent/<id>` par nouvel agent, créée depuis `main`.
+- Une fois l'agent testé et validé, et **après en avoir parlé à Florian** :
+  une PR `agent/<id>` → `main`.
+- La fusion reste à Florian : ne jamais fusionner toi-même.
+
 ## Le projet
 
 À remplir au premier commit d'un projet dérivé : la question posée, pour qui,
