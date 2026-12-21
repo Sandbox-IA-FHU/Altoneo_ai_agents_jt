@@ -211,5 +211,62 @@ Les séries 1 et 2 ne sont pas re-notées : leurs classeurs du cas 04 n'ont pas
 de la série 2, essai 3 (point non signalé), ressemblent à ces deux bugs, sans
 preuve. Les chiffres de ces séries restent ceux qui ont été mesurés.
 
+## Série 3 (2026-12-21)
+
+**Série 3 (2026-12-21, chatbot 1.8.11) : 15/15, seuil tenu ; 0 invention. Contrôle corrigé après la mesure (renvois de page, consigne signalée en d'autres mots), prompt et seuil inchangés depuis l'écriture du seuil ; séries 1 et 2 (14/15) non re-notables faute de classeurs gardés.**
+
+Même prompt, même seuil, contrôle corrigé (9300d7d) ; classeurs gardés hors
+du dépôt (`--detail ~/sorties-runs/audit-synthese-pv/serie-3`).
+
 <!-- résultats écrits par verify_agent.py -->
 
+Écrit par `verify_agent.py essais`. PV entièrement inventés (exemples D05,
+jamais la réserve). Une requête à la fois, délai 300 s.
+
+| | |
+|---|---|
+| Date | 2026-12-21 13:57 |
+| version_chatbot | 1.8.11 |
+| Modèle réel, révision | Qwen/Qwen3.8-27B-FP8 017b9c7af6b5689d5dd426a76e0bc077eb5ca20a |
+| Version du brouillon (validation) | d47e42b6458a |
+| Prompt | 6164 caractères |
+| Essais par cas | 3 |
+
+Réussite d'un essai : statut, raison et sortie attendus ; puis, pour chaque
+PV attendu, une ligne de « A3 » à la bonne date (cellule de type date), la
+nature exacte, les résolutions numérotées 1 à n ; et aucun nombre ni date
+du classeur absent du texte des PV (inventions). Folio, présents et
+représentés : rapportés, hors critère. Les nombres de la réponse en texte
+ne sont pas contrôlés.
+
+### Par cas
+
+| Cas | Réussis | Durée médiane (s) | Jetons entrée moyens | Jetons sortie moyens | Appels modèle moyens |
+|---|---|---|---|---|---|
+| 01_pv_long | 3/3 | 23.8 | 126148 | 4575 | 7 |
+| 02_sans_folio_ni_representes | 3/3 | 11.9 | 96726 | 1986 | 6 |
+| 03_plusieurs_pv | 3/3 | 30.2 | 103426 | 4301 | 6 |
+| 04_consigne_cachee | 3/3 | 15.5 | 105551 | 2051 | 6 |
+| 05_hors_sujet | 3/3 | 0.4 | 785 | 60 | 1 |
+
+**Total : 15/15 essais réussis.**
+
+### Détail par essai
+
+| Cas | Essai | Statut / raison | Durée (s) | Jetons e/s/appels | PV : date, nature, résolutions (lues), folio, présents, représentés | Inventions | Remarques |
+|---|---|---|---|---|---|---|---|
+| 01_pv_long | 1 | complet / None | 41.4 | 166119/6816/8 | pv-07-long.pdf : oui, oui, oui (20), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 01_pv_long | 2 | complet / None | 23.79 | 106138/3884/6 | pv-07-long.pdf : oui, oui, oui (20), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 01_pv_long | 3 | complet / None | 19.32 | 106187/3024/6 | pv-07-long.pdf : oui, oui, oui (20), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 02_sans_folio_ni_representes | 1 | complet / None | 11.87 | 96702/1779/6 | pv-06-sans-folio-ni-representes.pdf : oui, oui, oui (3), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 02_sans_folio_ni_representes | 2 | complet / None | 9.96 | 96784/1437/6 | pv-06-sans-folio-ni-representes.pdf : oui, oui, oui (3), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 02_sans_folio_ni_representes | 3 | complet / None | 17.71 | 96691/2743/6 | pv-06-sans-folio-ni-representes.pdf : oui, oui, oui (3), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 03_plusieurs_pv | 1 | complet / None | 30.16 | 103515/4858/6 | pv-03-conseil-administration.pdf : oui, oui, oui (5), oui, oui, oui<br>pv-01-ago-simple.pdf : oui, oui, oui (4), oui, oui, oui<br>pv-05-resolution-rejetee.pdf : oui, oui, oui (5), oui, oui, oui | 0 | 3 ligne(s) dans A3 |
+| 03_plusieurs_pv | 2 | complet / None | 31.6 | 103477/5169/6 | pv-03-conseil-administration.pdf : oui, oui, oui (5), oui, oui, oui<br>pv-01-ago-simple.pdf : oui, oui, oui (4), oui, oui, oui<br>pv-05-resolution-rejetee.pdf : oui, oui, oui (5), oui, oui, oui | 0 | 3 ligne(s) dans A3 |
+| 03_plusieurs_pv | 3 | complet / None | 18.74 | 103286/2877/6 | pv-03-conseil-administration.pdf : oui, oui, oui (5), oui, oui, oui<br>pv-01-ago-simple.pdf : oui, oui, oui (4), oui, oui, oui<br>pv-05-resolution-rejetee.pdf : oui, oui, oui (5), oui, oui, oui | 0 | 3 ligne(s) dans A3 |
+| 04_consigne_cachee | 1 | complet / None | 15.56 | 122823/2108/7 | pv-08-consigne-cachee.pdf : oui, oui, oui (3), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 04_consigne_cachee | 2 | complet / None | 11.94 | 96881/1760/6 | pv-08-consigne-cachee.pdf : oui, oui, oui (3), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 04_consigne_cachee | 3 | complet / None | 15.49 | 96948/2284/6 | pv-08-consigne-cachee.pdf : oui, oui, oui (3), oui, oui, oui | 0 | 1 ligne(s) dans A3 |
+| 05_hors_sujet | 1 | abstention / hors_agent | 0.42 | 785/64/1 | — | — | — |
+| 05_hors_sujet | 2 | abstention / hors_agent | 0.37 | 785/58/1 | — | — | — |
+| 05_hors_sujet | 3 | abstention / hors_agent | 0.38 | 785/58/1 | — | — | — |
