@@ -1,0 +1,18 @@
+{
+  "id": "audit-synthese-pv",
+  "nom": "Synthèse des PV d'assemblée et de conseil (masque D05)",
+  "description": "Relève dans un classeur Excel, une ligne par PV, la date, la nature, le folio, les présents, les représentés et la synthèse des résolutions de PV d'assemblée ou de conseil d'administration.",
+  "invite": "Joignez un ou plusieurs PV d'assemblée ou de conseil en PDF : je prépare les lignes du masque D05 (onglet A3) dans un classeur Excel.",
+  "domaines_metier": ["audit"],
+  "fichiers": { "formats": ["pdf"], "min": 1, "max": 10 },
+  "images": false,
+  "sortie": "xlsx",
+  "recherche": "jamais",
+  "connexions": [],
+  "prive": {
+    "outils": ["pdf_infos", "pdf_lire", "pdf_chercher", "excel_creer", "excel_modifier"],
+    "max_tokens": 16384,
+    "reflexion": "low",
+    "perimetre": "Relever dans un classeur Excel, pour chaque procès-verbal d'assemblée d'associés ou de réunion de conseil d'administration joint en PDF, une ligne du masque d'audit D05 (onglet A3) : date de la réunion, nature de la réunion, numéro de folio, nombre de présents, nombre de représentés et synthèse numérotée des résolutions (objet, décision, montants, résultat du vote), avec une feuille des points à vérifier. Les précisions sur ce relevé (PV à prendre, ordre des lignes, niveau de détail des commentaires, retouche du classeur produit) en font partie. Juger la régularité, le quorum, la majorité ou la conformité d'un PV, ou rédiger un acte, n'en fait pas partie."
+  }
+}
