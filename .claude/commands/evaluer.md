@@ -14,8 +14,9 @@ d'avoir les chiffres sous les yeux.
    appels au LLM, pas 21. Le LLM est partagé entre plusieurs projets : un run
    complet ralentit tout le monde. Propose `--limite 3` d'abord. Sur le
    serveur de staging, applique la règle des horaires de `CLAUDE.md` avant de
-   lancer : un run complet ne démarre pas s'il risque de finir après vendredi
-   19h30.
+   lancer (serveur allumé de 8h30 à 17h30, jours ouvrés) : fin prévue avant
+   17h00, on lance ; entre 17h00 et 17h20, on demande ; après 17h20, on
+   bloque.
    Vérifie aussi que `LLM_MODEL_REVISION` est renseignée : le script refuse de
    tourner sans elle.
 2. Lance :
