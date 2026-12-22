@@ -408,8 +408,9 @@ CONVENTIONS-PYTHON.md règles d'écriture du Python — à lire avant le 1er com
 Et deux sous-agents : `relecteur-resultats` et `verificateur-donnees`.
 
 Sur le serveur de staging, une session Claude Code applique la règle des
-horaires décrite dans `CLAUDE.md` : le serveur s'éteint net le vendredi à
-20h00.
+horaires décrite dans `CLAUDE.md` : le serveur est allumé de 8h30 à 17h30,
+jours ouvrés, et ce qui n'est pas poussé avant 17h30 reste inaccessible
+jusqu'au lendemain 8h30.
 
 ---
 
