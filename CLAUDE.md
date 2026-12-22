@@ -15,11 +15,12 @@ réelle, aucune clé, aucun nom de client, aucune adresse ni nom de serveur.
 
 Ne s'applique que si la session tourne **sur le serveur de staging**.
 
-Le serveur est allumé **en continu du lundi 7h00 au vendredi 20h00**. Ces
-horaires sont **provisoires** : Florian (responsable) communique tout
-changement. À 20h00 le vendredi, il s'arrête d'un coup : une commande en
-cours est tuée, et ce qui n'est pas poussé reste inaccessible jusqu'au lundi
-7h00.
+Le serveur est **allumé de 8h30 à 17h30, jours ouvrés** (précision de
+Florian du 2026-12-22 ; l'ancienne mention « du lundi 7h00 au vendredi
+20h00 » était fausse). Ces horaires sont **provisoires** : Florian
+(responsable) communique tout changement. À 17h30, il s'arrête d'un coup :
+une commande en cours est tuée, et ce qui n'est pas poussé reste
+inaccessible jusqu'au jour ouvré suivant, 8h30.
 
 Avant toute tâche (commandes, build d'image, tests, évaluation, série de
 modifications), et de nouveau avant chaque étape longue :
@@ -28,20 +29,19 @@ modifications), et de nouveau avant chaque étape longue :
    Ne jamais se fier à une heure supposée.
 2. Estimer la durée de la tâche entière, **commit et push compris**, en
    prenant l'estimation haute.
-3. Comparer l'heure de fin estimée à la prochaine coupure, le vendredi
-   20h00 :
-   - **fin avant vendredi 19h30** : on y va, sans prévenir. Du lundi au
-     jeudi, c'est le cas de toute tâche normale ;
-   - **fin entre vendredi 19h30 et 19h50** : ne rien lancer. Donner l'heure,
-     la durée estimée et la fin prévue, et demander s'il faut y aller ou
-     attendre lundi ;
-   - **fin après vendredi 19h50** : bloquer, sans rien lancer. Expliquer
-     pourquoi et proposer de reprendre lundi.
+3. Comparer l'heure de fin estimée à la prochaine coupure, 17h30 le jour
+   même :
+   - **fin avant 17h00** : on y va, sans prévenir ;
+   - **fin entre 17h00 et 17h20** : ne rien lancer. Donner l'heure, la durée
+     estimée et la fin prévue, et demander s'il faut y aller ou attendre le
+     jour ouvré suivant ;
+   - **fin après 17h20** : bloquer, sans rien lancer. Expliquer pourquoi et
+     proposer de reprendre le jour ouvré suivant.
 
-Jamais de tâche en arrière-plan qui finirait après vendredi 19h50. Si une
-tâche est reportée, commiter et pousser d'abord ce qui est stable. Le
-vendredi, tout ce qui est stable est poussé avant de s'arrêter. Jour férié ou
-horaire inhabituel : demander avant de supposer que le serveur est allumé.
+Jamais de tâche en arrière-plan qui finirait après 17h20. Si une tâche est
+reportée, commiter et pousser d'abord ce qui est stable. Chaque jour, tout ce
+qui est stable est poussé avant 17h30. Jour férié ou horaire inhabituel :
+demander avant de supposer que le serveur est allumé.
 
 ## Le serveur : ce qui est permis
 
@@ -66,7 +66,7 @@ horaire inhabituel : demander avant de supposer que le serveur est allumé.
   README, « Projet à deux »).
 - `main` ne reçoit que des PR `staging` → `main`, **approuvées et fusionnées
   par Florian**, en merge commit. Ne jamais fusionner toi-même.
-- Pousser au fil de l'eau, et toujours avant de s'arrêter un vendredi.
+- Pousser au fil de l'eau, et toujours avant la coupure de 17h30.
 - Commits en français, à l'impératif, sans préfixe.
 
 ## Agents au format chatbot (depuis le 2026-12-21)
@@ -75,7 +75,10 @@ Règle de Florian du 2026-12-21. Elle s'applique aux agents au format du
 chatbot IAltonéo (`apps/chatbot/agents/<id>/`). La règle `staging` → `main`
 ci-dessus vaut toujours pour l'ancien moteur.
 
-- Une branche `agent/<id>` par nouvel agent, créée depuis `main`.
+- Une branche `agent/<id>` par nouvel agent, créée depuis `main`. Règle
+  écrite de Florian (22/12) : « Pour chaque nouvel agent, la branche
+  agent/<nom> part toujours de main (git fetch puis git switch -c
+  agent/<nom> origin/main). »
 - Une fois l'agent testé et validé, et **après en avoir parlé à Florian** :
   une PR `agent/<id>` → `main`.
 - La fusion reste à Florian : ne jamais fusionner toi-même.
